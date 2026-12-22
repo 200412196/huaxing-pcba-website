@@ -1,0 +1,43 @@
+HUAXING PCBA — SIX DFM QUESTIONS
+Concept resource for design review
+========================================
+
+DFM is most valuable before the layout is frozen. Use these questions
+in your next design review — with your team and your manufacturing partner.
+
+01  DOES EVERY LAYER EARN ITS PLACE?
+    Ask whether layer count, copper weights and via structure are doing
+    real work — or just paying for margin that already exists.
+
+02  WHERE WILL THE POWER GO?
+    Trace the hot paths. Decide where copper weight, thermal vias or
+    metal-core construction solve a real thermal problem.
+
+03  HOW WILL IT BE BUILT AND HANDLED?
+    Panelisation, edge rails, fiducials and component orientation affect
+    yield before a single part is placed.
+
+04  IS THE FOOTPRINT KIND TO ASSEMBLY?
+    Confirm land patterns, thermal pads, keep-outs and assembly clearances
+    for the exact package and supplier you plan to use.
+
+05  HOW WILL YOU PROVE IT WORKS?
+    Choose test points and access early. Test strategy is a design
+    decision, not something to figure out after layout is locked.
+
+06  WHAT HAPPENS IF A PART DISAPPEARS?
+    Identify single-source parts early. Qualify alternates and decide
+    which components need lifecycle monitoring.
+
+----------------------------------------
+BRING REAL FILES TO THE CONVERSATION
+
+The best DFM discussion is short, specific and based on the actual
+design — not a generic checklist. If a question changes a design
+decision, it has already paid for itself.
+
+Read the full guide: resources.html#dfm-checklist
+Start your RFQ: rfq.html
+
+Prototype resource — specifications and service commitments require
+company verification before publication.

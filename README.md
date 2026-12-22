@@ -1,2 +1,78 @@
-# huaxing-pcba-website
-HUAXING PCBA - dark-field electronics manufacturing website (concept prototype)
+# HUAXING PCBA — Dark Current / 暗场电流
+
+A dependency-free, static 11-page website prototype that turns the supplied PCBA material pack into a focused English-first manufacturing capability and RFQ experience.
+
+## Preview locally
+
+From this folder:
+
+```powershell
+python -m http.server 4173 --bind 127.0.0.1 --directory .
+```
+
+Then open `http://127.0.0.1:4173/`.
+
+The site also works when opened directly from disk, but a local HTTP server is recommended so that preload and download behaviour matches production.
+
+## Pages
+
+| File | Purpose |
+|---|---|
+| `index.html` | Home: hero, capability bento, interactive process lab, industries, quality teaser, factory mosaic, RFQ CTA |
+| `capabilities.html` | Fabrication, assembly, inspection & test, turnkey integration |
+| `industries.html` | Industry hub |
+| `industries-industrial.html` | Industrial control landing page |
+| `industries-iot.html` | IoT & telecom landing page |
+| `industries-consumer.html` | Consumer & audio landing page |
+| `quality.html` | Six-checkpoint quality thread and document-control approach |
+| `factory.html` | Factory gallery and production-floor notes |
+| `resources.html` | Two practical guides + downloadable/printable checklists |
+| `rfq.html` | Four-step, local-only RFQ prototype with validation, file list, review and summary download |
+| `privacy.html` | Honest description of how the prototype handles data |
+
+## Interactions
+
+- Sticky blurred header, active navigation state, mobile menu with Escape-to-close and animated icon.
+- Scroll reveals, pointer-following card spotlight and subtle hero parallax; all disabled or minimised for `prefers-reduced-motion`.
+- Accessible process tabs with click + Arrow / Home / End keyboard support.
+- RFQ flow: industry preselect via `?industry=industrial-control|iot-telecom|consumer-audio`, inline validation, local file picker and drag-and-drop, review screen with Edit shortcuts, local summary generation, `.txt` download and reset.
+- Resource guides: download `.txt` checklists and print/save-to-PDF view.
+- No backend, no `fetch`, no cookies, no analytics, no local/session storage. Files and contact details stay in memory in the browser tab.
+
+## Design system
+
+- Background: `#071512` · surface `#0E221E` · fog text `#EAF2E9`
+- Signal acid green: `#C9F36A` · copper: `#E9A15B` · muted text `#8FAEA5`
+- Display / headings: **Space Grotesk** (variable)
+- Body / UI: **Manrope** (variable)
+- Data labels: **JetBrains Mono** (variable)
+- Large rounded bento modules (20–36 px), 1px translucent outlines, restrained glow, circuit-trace / node details.
+- Breakpoints: 1200, 1080, 1000, 960, 900, 760, 600, 400 px; content max-width 1320 px.
+
+## Folder layout
+
+```
+website/
+  *.html               generated static pages
+  favicon.png
+  assets/
+    css/styles.css     all styling, tokens and responsive rules
+    js/site.js         shared interactions
+    js/rfq.js          local-only RFQ state machine
+    img/               optimised WebP / PNG assets derived from the supplied pack
+    fonts/             local variable fonts + OFL licences
+    docs/              downloadable checklists
+```
+
+The HTML was generated from `../_work/build_site.py`; content can be edited directly in the HTML or in the generator and rebuilt. All images are illustrative and derived from the supplied material pack.
+
+## Prototype status — read before launch
+
+This is a design and interaction prototype, not a live lead-capture system.
+
+- The header, footer, RFQ screens and privacy page clearly state prototype status.
+- No unverified numeric capacity/yield claims, trade-show logos or expired certificates are published on the site.
+- Equipment/product brands visible inside photos belong to their respective owners. Final image rights, captions, claims, company identity and certificates must be verified by the company before publication.
+- Replace the local-only RFQ handler and this privacy notice with an approved secure backend/CRM flow and production privacy policy before collecting real data.
+
+See the workspace deliverables for the full content audit and handoff notes.

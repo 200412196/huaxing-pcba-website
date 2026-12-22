@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start an RFQ | HUAXING PCBA</title>
+  <meta name="description" content="Walk through a four-step RFQ for your PCB or PCBA project. This concept prototype keeps all details and files local to your browser.">
+  <meta name="theme-color" content="#071512">
+  <meta property="og:title" content="Start an RFQ | HUAXING PCBA">
+  <meta property="og:description" content="Walk through a four-step RFQ for your PCB or PCBA project. This concept prototype keeps all details and files local to your browser.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preload" href="assets/fonts/SpaceGrotesk-VF.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/Manrope-VF.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body id="top" class="page page-rfq">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+            <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></symbol>
+      <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2M19 12h2M7.5 12a4.5 4.5 0 0 1 9 0M10 12a2 2 0 0 1 4 0"/><circle cx="12" cy="16.5" r="1.25" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h4a4 4 0 0 0 4-4V8"/><path d="M13 5h5v5"/></symbol>
+      <symbol id="i-thermal" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+      <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M4 12h16"/></symbol>
+      <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l5 3V9l5 3V6l4 3v12H3Z"/><path d="M2 21h20M8 21v-4h3v4M15 21v-4h2v4"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.3 3 8.2 7.5 9.5 4.5-1.3 7.5-5.2 7.5-9.5V6L12 3Z"/><path d="m8.5 12 2.3 2.3 4.7-5"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.4-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.4 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></symbol>
+      <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 10h7M8.5 14h7M8.5 18h4"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".9" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".7"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+      <symbol id="i-material" viewBox="0 0 24 24"><rect x="3" y="3" width="7.3" height="7.3" rx="1.5"/><rect x="13.7" y="3" width="7.3" height="7.3" rx="1.5"/><rect x="3" y="13.7" width="7.3" height="7.3" rx="1.5"/><rect x="13.7" y="13.7" width="7.3" height="7.3" rx="1.5"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.3 7.6 7.7 4.3 7.7-4.3M12 12v9"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/><path d="M18 12h.01"/></symbol>
+    </svg>
+  
+<div class="concept-bar">
+  <div class="container">
+    <span class="live-dot" aria-hidden="true"></span>
+    <strong>Concept prototype</strong>
+    <span class="sep" aria-hidden="true">/</span>
+    <span>Design preview only — specifications, metrics &amp; certifications require verification before launch.</span>
+  </div>
+</div>
+  
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="HUAXING PCBA — home">
+      <img src="assets/img/huaxing-logo-white.png" width="350" height="100" alt="HUAXING">
+    </a>
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="capabilities.html">Capabilities</a>
+            <a href="industries.html">Industries</a>
+            <a href="quality.html">Quality</a>
+            <a href="factory.html">Factory</a>
+            <a href="resources.html">Resources</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-acid btn-sm header-cta" href="rfq.html">Start your RFQ <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-menu">
+        <span class="sr-only">Open menu</span>
+        <span class="bar bar-1"></span><span class="bar bar-2"></span><span class="bar bar-3"></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="index.html">Home <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <a href="capabilities.html">Capabilities <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <a href="industries.html">Industries <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <a href="quality.html">Quality <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <a href="factory.html">Factory <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <a href="resources.html">Resources <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+    </nav>
+    <a class="btn btn-acid" href="rfq.html">Start your RFQ <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+  </div>
+</header>
+  <main id="main">
+
+    <section class="page-hero rfq-page-hero" aria-labelledby="page-title">
+      <div class="container page-hero-grid page-hero-grid--single">
+        <div class="page-hero-copy">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Start an RFQ</span></nav>
+          <span class="eyebrow">RFQ / Start a project</span>
+          <h1 id="page-title">Bring us the<br><span class="grad">complex board.</span></h1>
+          <p class="page-hero-lead">Share the shape of the project and the files you have. Four short steps are enough to build a clear summary of what you need — rough estimates are welcome.</p>
+          <div class="rfq-local-badge">Prototype mode · local only · nothing is transmitted</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rfq-section" aria-label="Request for quotation form">
+      <div class="container rfq-layout">
+        <div class="rfq-main">
+          <div class="rfq-progress" id="rfqProgress">
+            <ol class="rfq-steps" aria-label="Request steps">
+              <li class="rfq-step is-active" data-step-indicator="1" aria-current="step"><span class="step-badge">01</span><span>Project</span></li>
+              <li class="rfq-step" data-step-indicator="2"><span class="step-badge">02</span><span>Files</span></li>
+              <li class="rfq-step" data-step-indicator="3"><span class="step-badge">03</span><span>Contact</span></li>
+              <li class="rfq-step" data-step-indicator="4"><span class="step-badge">04</span><span>Review</span></li>
+            </ol>
+            <div class="rfq-progress-track"><span class="rfq-progress-bar" id="rfqProgressBar" role="progressbar" aria-label="Request progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" style="width:25%"></span></div>
+          </div>
+
+          <form class="rfq-form" id="rfqForm" novalidate aria-describedby="rfqPrototypeNote">
+            <noscript>
+              <div class="spec-note"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg><div><strong>JavaScript is needed for this prototype.</strong> The RFQ demo runs entirely in your browser and requires JavaScript. No data is sent either way.</div></div>
+            </noscript>
+
+            <section class="rfq-pane" data-step="1" aria-labelledby="rfqStep1Title">
+              <div class="rfq-pane-head">
+                <span class="eyebrow">Step 01 / 04</span>
+                <h2 id="rfqStep1Title">Tell us what you&rsquo;re building.</h2>
+                <p>A few quick facts about the project. None of these answers need to be final — they help frame the right questions.</p>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="industry">Industry <span class="req" aria-hidden="true">*</span></label>
+                  <select class="select" id="industry" name="industry" autocomplete="off" aria-describedby="err-industry">
+                    <option value="">Choose the closest fit</option>
+                    <option value="industrial-control">Industrial control</option>
+                    <option value="iot-telecom">IoT &amp; telecom</option>
+                    <option value="consumer-audio">Consumer electronics &amp; audio</option>
+                    <option value="other">Something else / not sure</option>
+                  </select>
+                  <p class="field-error" id="err-industry" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="stage">Project stage <span class="req" aria-hidden="true">*</span></label>
+                  <select class="select" id="stage" name="stage" autocomplete="off" aria-describedby="err-stage">
+                    <option value="">Where are you now?</option>
+                    <option value="concept">Concept / feasibility</option>
+                    <option value="prototype-npi">Prototype / NPI</option>
+                    <option value="pilot">Pilot or low-volume production</option>
+                    <option value="volume">Volume production</option>
+                    <option value="unsure-stage">Not sure yet</option>
+                  </select>
+                  <p class="field-error" id="err-stage" role="alert"></p>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="quantity">Estimated quantity <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="quantity" name="quantity" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 25 prototypes or 2,000 / month" aria-describedby="err-quantity">
+                  <p class="field-error" id="err-quantity" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="timeline">Target timeline <span class="req" aria-hidden="true">*</span></label>
+                  <select class="select" id="timeline" name="timeline" autocomplete="off" aria-describedby="err-timeline">
+                    <option value="">When would you need boards?</option>
+                    <option value="exploring">Just exploring — no fixed date</option>
+                    <option value="1-3-months">Within 1–3 months</option>
+                    <option value="3-6-months">Within 3–6 months</option>
+                    <option value="6-plus-months">More than 6 months out</option>
+                    <option value="advice-timeline">I&rsquo;d like advice</option>
+                  </select>
+                  <p class="field-error" id="err-timeline" role="alert"></p>
+                </div>
+              </div>
+              <fieldset id="servicesFieldset" aria-describedby="err-services">
+                <legend>Services you&rsquo;re exploring <span class="req" aria-hidden="true">*</span></legend>
+                <div class="choice-grid">
+                  <label class="choice"><input type="checkbox" name="services" value="PCB fabrication"><span>PCB fabrication</span></label>
+                  <label class="choice"><input type="checkbox" name="services" value="SMT / through-hole assembly"><span>SMT / through-hole assembly</span></label>
+                  <label class="choice"><input type="checkbox" name="services" value="Testing &amp; inspection"><span>Testing &amp; inspection</span></label>
+                  <label class="choice"><input type="checkbox" name="services" value="Box build / full turnkey"><span>Box build / full turnkey</span></label>
+                  <label class="choice"><input type="checkbox" name="services" value="Not sure yet — help me scope it"><span>Not sure yet — help me scope it</span></label>
+                </div>
+                <p class="field-error" id="err-services" role="alert"></p>
+              </fieldset>
+              <div class="rfq-form-actions">
+                <button class="btn btn-acid btn-next" type="button" data-next>Continue to files <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+              </div>
+            </section>
+
+            <section class="rfq-pane" data-step="2" aria-labelledby="rfqStep2Title" hidden>
+              <div class="rfq-pane-head">
+                <span class="eyebrow">Step 02 / 04</span>
+                <h2 id="rfqStep2Title">Give us something to work with.</h2>
+                <p>Add whatever you have — Gerber, BOM, drawings, a rough specification or test notes. It is fine to continue without files for this prototype.</p>
+              </div>
+              <div class="field">
+                <span class="field-label" id="filesLabel">Project files <span class="optional">optional</span></span>
+                <input class="sr-only" id="rfqFiles" type="file" multiple tabindex="-1" aria-label="Attach project files" accept=".zip,.rar,.7z,.pdf,.csv,.xls,.xlsx,.txt,.doc,.docx,.gerber,.brd,.kicad_pcb,.pcb,.xml,.json,.step,.stp">
+                <button class="file-zone" id="fileZone" type="button" aria-describedby="fileHint fileCount">
+                  <span class="file-icon"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></span>
+                  <strong>Drop files here or choose from your device</strong>
+                  <span>Gerber, BOM, drawings, stack-up, test notes&hellip;</span>
+                  <span class="file-cta">Browse files <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+                </button>
+                <p class="field-hint" id="fileHint">Prototype mode: files stay in this browser tab and are never uploaded. Examples: .zip, .rar, .7z, .pdf, .xlsx, .csv, Gerber or BOM files.</p>
+                <p class="field-hint" id="fileCount" aria-live="polite">No files added yet</p>
+                <ul class="file-list" id="fileList" aria-label="Attached files"></ul>
+              </div>
+              <div class="field">
+                <label for="notes">Anything unusual we should know? <span class="optional">optional</span></label>
+                <textarea class="textarea" id="notes" name="notes" placeholder="A difficult stack-up, a tight enclosure, a specific test requirement, a preferred finish..."></textarea>
+              </div>
+              <div class="rfq-form-actions">
+                <button class="btn btn-ghost" type="button" data-back><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg> Back</button>
+                <button class="btn btn-acid btn-next" type="button" data-next>Continue to contact <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+              </div>
+            </section>
+
+            <section class="rfq-pane" data-step="3" aria-labelledby="rfqStep3Title" hidden>
+              <div class="rfq-pane-head">
+                <span class="eyebrow">Step 03 / 04</span>
+                <h2 id="rfqStep3Title">Who&rsquo;s preparing the request?</h2>
+                <p>On a production site these details would let the right person respond. In this prototype they remain in your browser and are never sent.</p>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="fullName">Full name <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="fullName" name="fullName" type="text" autocomplete="name" placeholder="Your name" aria-describedby="err-fullName">
+                  <p class="field-error" id="err-fullName" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="workEmail">Work email <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="workEmail" name="workEmail" type="email" autocomplete="email" spellcheck="false" placeholder="name@company.com" aria-describedby="err-workEmail">
+                  <p class="field-error" id="err-workEmail" role="alert"></p>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="company">Company or project name <span class="req" aria-hidden="true">*</span></label>
+                  <input class="input" id="company" name="company" type="text" autocomplete="organization" placeholder="Acme Robotics / Project Kestrel" aria-describedby="err-company">
+                  <p class="field-error" id="err-company" role="alert"></p>
+                </div>
+                <div class="field">
+                  <label for="country">Country / region <span class="optional">optional</span></label>
+                  <input class="input" id="country" name="country" type="text" autocomplete="country-name" placeholder="Where are you based?">
+                </div>
+              </div>
+              <label class="consent-row" for="consent">
+                <input id="consent" name="consent" type="checkbox" aria-describedby="err-consent">
+                <span>I understand this is a concept prototype. My details and files stay in this browser and are not transmitted or stored.</span>
+              </label>
+              <p class="field-error" id="err-consent" role="alert"></p>
+              <div class="rfq-form-actions">
+                <button class="btn btn-ghost" type="button" data-back><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg> Back</button>
+                <button class="btn btn-acid btn-next" type="button" data-next>Review request <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+              </div>
+            </section>
+
+            <section class="rfq-pane" data-step="4" aria-labelledby="rfqStep4Title" hidden>
+              <div class="rfq-pane-head">
+                <span class="eyebrow">Step 04 / 04</span>
+                <h2 id="rfqStep4Title">Review before you generate.</h2>
+                <p>This prototype does not send anything. Check your answers, then generate a local summary you can download for your own notes.</p>
+              </div>
+              <div class="review-grid" id="rfqReview"></div>
+              <div class="rfq-form-actions">
+                <button class="btn btn-ghost" type="button" data-back><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg> Back</button>
+                <button class="btn btn-acid btn-next" type="submit">Generate prototype summary <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+              </div>
+            </section>
+          </form>
+
+          <section class="rfq-success" id="rfqSuccess" aria-labelledby="rfqSuccessTitle" hidden>
+            <span class="success-mark"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+            <span class="eyebrow">Local summary ready</span>
+            <h2 id="rfqSuccessTitle">Prototype summary generated.</h2>
+            <p>Nothing was sent, uploaded or stored. Download a copy for your notes or start another request. On a production site, this is where a secure hand-off to the commercial team would happen.</p>
+            <div class="success-reference">Reference <strong id="rfqRef">HX-PROTO-LOCAL</strong></div>
+            <div class="success-actions">
+              <button class="btn btn-acid" id="downloadSummary" type="button">Download summary (.txt) <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></button>
+              <button class="btn btn-ghost" id="restartRfq" type="button">Start another request</button>
+            </div>
+          </section>
+        </div>
+
+        <aside class="rfq-aside" aria-label="RFQ guidance">
+          <div class="side-card side-card--notice">
+            <span class="side-kicker">Prototype mode</span>
+            <h2>This form stays on your device.</h2>
+            <p id="rfqPrototypeNote">Nothing is uploaded or stored. The demo validates your inputs and produces a downloadable summary in your browser. <strong>No email is sent.</strong></p>
+          </div>
+          <div class="side-card">
+            <span class="side-kicker">Make it useful</span>
+            <h2>Helpful to include</h2>
+            <ul class="side-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Gerber / ODB++ or a clear description of the board</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>BOM with part numbers and approved alternates</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Quantity now and a rough forecast</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Target delivery window</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Testing, finish or documentation requirements</li>
+            </ul>
+          </div>
+          <div class="side-card">
+            <span class="side-kicker">What a good next step looks like</span>
+            <h2>Clear questions, then a clear route.</h2>
+            <ol class="side-steps">
+              <li><span class="s-no">01</span><span>Clarifying questions on the files and assumptions</span></li>
+              <li><span class="s-no">02</span><span>A manufacturability conversation before pricing</span></li>
+              <li><span class="s-no">03</span><span>A quote — or an honest “not the right fit”</span></li>
+            </ol>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/img/huaxing-logo-white.png" width="350" height="100" alt="HUAXING" loading="lazy">
+        <p>Advanced PCBA manufacturing for industrial control, IoT, telecom and audio — presented through one connected, engineering-minded process.</p>
+        <div class="footer-status">Prototype content · specifications, certificates and imagery require verification before publication.</div>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="capabilities.html">Capabilities</a></li><li><a href="industries.html">Industries</a></li><li><a href="quality.html">Quality</a></li><li><a href="factory.html">Factory</a></li><li><a href="resources.html">Resources</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Plan your build</h3>
+        <ul>
+          <li><a href="resources.html#rfq-readiness">RFQ readiness checklist</a></li>
+          <li><a href="resources.html#dfm-checklist">DFM questions</a></li>
+          <li><a href="rfq.html">Start an RFQ</a></li>
+          <li><a href="privacy.html">Privacy notice</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© <span data-year>2026</span> HUAXING PCBA · Concept prototype for design review.</div>
+      <div class="footer-meta">
+        <span>Shenzhen · China</span>
+        <a href="privacy.html">Prototype privacy</a>
+        <a class="to-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+  <script src="assets/js/site.js" defer></script>
+<script src="assets/js/rfq.js" defer></script>
+</body>
+</html>

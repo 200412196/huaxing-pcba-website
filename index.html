@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Complexity, assembled | HUAXING PCBA</title>
+  <meta name="description" content="HUAXING PCBA — advanced PCB fabrication and assembly for industrial control, IoT, telecom and audio. Explore our capabilities and start an RFQ.">
+  <meta name="theme-color" content="#071512">
+  <meta property="og:title" content="Complexity, assembled | HUAXING PCBA">
+  <meta property="og:description" content="HUAXING PCBA — advanced PCB fabrication and assembly for industrial control, IoT, telecom and audio. Explore our capabilities and start an RFQ.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preload" href="assets/fonts/SpaceGrotesk-VF.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/Manrope-VF.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body id="top" class="page page-home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+            <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></symbol>
+      <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2M19 12h2M7.5 12a4.5 4.5 0 0 1 9 0M10 12a2 2 0 0 1 4 0"/><circle cx="12" cy="16.5" r="1.25" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h4a4 4 0 0 0 4-4V8"/><path d="M13 5h5v5"/></symbol>
+      <symbol id="i-thermal" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+      <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M4 12h16"/></symbol>
+      <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l5 3V9l5 3V6l4 3v12H3Z"/><path d="M2 21h20M8 21v-4h3v4M15 21v-4h2v4"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.3 3 8.2 7.5 9.5 4.5-1.3 7.5-5.2 7.5-9.5V6L12 3Z"/><path d="m8.5 12 2.3 2.3 4.7-5"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.4-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.4 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></symbol>
+      <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 10h7M8.5 14h7M8.5 18h4"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".9" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx=".7"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+      <symbol id="i-material" viewBox="0 0 24 24"><rect x="3" y="3" width="7.3" height="7.3" rx="1.5"/><rect x="13.7" y="3" width="7.3" height="7.3" rx="1.5"/><rect x="3" y="13.7" width="7.3" height="7.3" rx="1.5"/><rect x="13.7" y="13.7" width="7.3" height="7.3" rx="1.5"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.3 7.6 7.7 4.3 7.7-4.3M12 12v9"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/><path d="M18 12h.01"/></symbol>
+    </svg>
+  
+<div class="concept-bar">
+  <div class="container">
+    <span class="live-dot" aria-hidden="true"></span>
+    <strong>Concept prototype</strong>
+    <span class="sep" aria-hidden="true">/</span>
+    <span>Design preview only — specifications, metrics &amp; certifications require verification before launch.</span>
+  </div>
+</div>
+  
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="HUAXING PCBA — home">
+      <img src="assets/img/huaxing-logo-white.png" width="350" height="100" alt="HUAXING">
+    </a>
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="capabilities.html">Capabilities</a>
+            <a href="industries.html">Industries</a>
+            <a href="quality.html">Quality</a>
+            <a href="factory.html">Factory</a>
+            <a href="resources.html">Resources</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-acid btn-sm header-cta" href="rfq.html">Start your RFQ <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-menu">
+        <span class="sr-only">Open menu</span>
+        <span class="bar bar-1"></span><span class="bar bar-2"></span><span class="bar bar-3"></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="index.html">Home <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <a href="capabilities.html">Capabilities <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <a href="industries.html">Industries <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <a href="quality.html">Quality <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <a href="factory.html">Factory <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <a href="resources.html">Resources <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+    </nav>
+    <a class="btn btn-acid" href="rfq.html">Start your RFQ <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+  </div>
+</header>
+  <main id="main">
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker reveal">Advanced PCBA / Industrial · IoT · Audio</p>
+          <h1 id="hero-title" class="reveal" style="--delay:70ms">Complexity,<br><span class="grad">assembled.</span></h1>
+          <p class="hero-lead reveal" style="--delay:140ms">From dense HDI layouts to tested assemblies — an engineering-led PCBA partner for the hardware you&rsquo;re building next.</p>
+          <div class="hero-actions reveal" style="--delay:210ms">
+            <a class="btn btn-acid btn-lg" href="rfq.html">Start your RFQ <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+            <a class="btn btn-ghost btn-lg" href="capabilities.html">Explore capabilities <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          </div>
+          <div class="hero-tags reveal" style="--delay:280ms" aria-label="Core capability areas">
+            <span class="chip">HDI</span><span class="chip">RIGID-FLEX</span><span class="chip">RF / HIGH-SPEED</span><span class="chip">MICRO-BGA</span>
+          </div>
+        </div>
+        <div class="hero-visual" data-parallax-zone>
+          <div class="hero-halo" aria-hidden="true"></div>
+          <svg class="hero-traces" viewBox="0 0 700 620" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="homeTraceA" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#c9f36a" stop-opacity=".1"/><stop offset=".48" stop-color="#c9f36a" stop-opacity=".65"/><stop offset="1" stop-color="#e9a15b" stop-opacity=".1"/>
+              </linearGradient>
+              <linearGradient id="homeTraceB" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e9a15b" stop-opacity=".5"/><stop offset="1" stop-color="#c9f36a" stop-opacity=".08"/>
+              </linearGradient>
+            </defs>
+            <g stroke="url(#homeTraceA)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 92 H110 L134 116 H184"/><circle cx="18" cy="92" r="4" fill="#c9f36a" fill-opacity=".7"/><circle cx="184" cy="116" r="3.5" fill="#c9f36a" fill-opacity=".65"/>
+              <path class="trace-flow" d="M11 115 H88 L112 139"/><circle cx="11" cy="115" r="3" fill="#c9f36a" fill-opacity=".5"/>
+              <path d="M522 38 H613 L637 62 H695"/><circle cx="521" cy="38" r="4" fill="#e9a15b" fill-opacity=".75"/><circle cx="695" cy="62" r="3" fill="#e9a15b" fill-opacity=".55"/>
+            </g>
+            <g stroke="url(#homeTraceB)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M594 182 H655 L676 203 V263"/><circle cx="676" cy="264" r="4" fill="#c9f36a" fill-opacity=".6"/>
+              <path d="M108 490 H38 L18 510 V555"/><circle cx="18" cy="556" r="4" fill="#e9a15b" fill-opacity=".62"/>
+              <path class="trace-flow" d="M610 540 H667 L688 519 V438"/><circle cx="610" cy="540" r="4" fill="#c9f36a" fill-opacity=".55"/>
+              <path d="M79 552 H146 L164 570"/><circle cx="79" cy="552" r="3" fill="#e9a15b" fill-opacity=".55"/>
+            </g>
+            <g fill="#c9f36a" fill-opacity=".34"><circle cx="265" cy="592" r="2.2"/><circle cx="285" cy="592" r="2.2"/><circle cx="305" cy="592" r="2.2"/><circle cx="325" cy="592" r="2.2"/><circle cx="345" cy="592" r="2.2"/></g>
+          </svg>
+          <div class="hero-board-wrap" data-parallax="8">
+            <img class="hero-board" src="assets/img/board-hero.webp" width="1568" height="952" fetchpriority="high" decoding="async" alt="Black industrial control and cellular communication board with gold-plated contacts, shown with its photographic background removed.">
+          </div>
+          <div class="hero-chips" aria-hidden="true">
+            <div class="float-chip hero-chip-1" data-parallax="17">
+              <span class="chip-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span><span><small>01 / HDI</small><strong>Fine-pitch density</strong></span>
+            </div>
+            <div class="float-chip float-chip--copper hero-chip-2" data-parallax="-15">
+              <span class="chip-icon"><svg class="icon" aria-hidden="true"><use href="#i-wave"></use></svg></span><span><small>02 / RF</small><strong>High-speed control</strong></span>
+            </div>
+            <div class="float-chip hero-chip-3" data-parallax="-11">
+              <span class="chip-icon"><svg class="icon" aria-hidden="true"><use href="#i-scan"></use></svg></span><span><small>03 / TEST</small><strong>SPI · AOI · X-ray</strong></span>
+            </div>
+          </div>
+          <span class="hero-coordinate hero-coordinate--tl"><span class="plus">+</span> LAB / 01<br>PCBA ARCHIVE</span>
+          <span class="hero-coordinate hero-coordinate--br">COMPLEXITY → ASSEMBLY<br><span class="plus">+</span></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="cap-strip" aria-label="Core capabilities">
+      <div class="container cap-strip-inner">
+        <span class="cap-strip-item">PCB fabrication</span>
+        <span class="cap-strip-item">SMT &amp; DIP assembly</span>
+        <span class="cap-strip-item">Test &amp; inspection</span>
+        <span class="cap-strip-item">Box build &amp; fulfilment</span>
+      </div>
+    </div>
+
+    <section class="section" id="capabilities" aria-labelledby="cap-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">01 / Capabilities</span>
+            <h2 id="cap-title">Built around the <span class="grad">hard parts.</span></h2>
+          </div>
+          <p class="lead">Five capability clusters, one connected flow. Whether the pressure is heat, density, signal integrity or time, the answer starts with the board in front of you.</p>
+        </div>
+        <div class="bento">
+          <article class="b-card b-card--hdi reveal" data-spotlight>
+            <div class="b-content">
+              <div class="b-meta"><span>01 / HDI &amp; fine-pitch</span><span class="b-icon"><svg class="icon" aria-hidden="true"><use href="#i-cpu"></use></svg></span></div>
+              <h3>More routing. Less room. No guesswork.</h3>
+              <p>Laser microvias, fine-pitch footprints and high-density interconnect layouts — planned before the first panel is cut.</p>
+              <a class="link-arrow" href="capabilities.html#fabrication">Explore fabrication <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+            </div>
+            <img class="b-art-hdi" src="assets/img/board-hdi.webp" width="1387" height="1343" loading="lazy" alt="Dense blue development board with a central processor and fine-pitch surface-mount components.">
+          </article>
+          <article class="b-card b-card--rf reveal" data-spotlight style="--delay:70ms">
+            <div class="rf-orbit" aria-hidden="true"><i></i><i></i></div>
+            <div class="b-content">
+              <div class="b-meta b-meta--copper"><span>02 / RF &amp; high-speed</span><span class="b-icon b-icon--copper"><svg class="icon" aria-hidden="true"><use href="#i-wave"></use></svg></span></div>
+              <h3>Signal integrity, by design.</h3>
+              <p>Controlled-impedance routing, RF-aware stackups and high-speed paths that stay clean from layout through test.</p>
+              <a class="link-arrow link-arrow--copper" href="capabilities.html#fabrication">See RF capabilities <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+            </div>
+          </article>
+          <article class="b-card b-card--flex reveal" data-spotlight>
+            <div class="b-content">
+              <div class="b-meta b-meta--copper"><span>03 / Rigid-flex</span><span class="b-icon b-icon--copper"><svg class="icon" aria-hidden="true"><use href="#i-route"></use></svg></span></div>
+              <h3>Fold space into the design.</h3>
+              <p>Rigid-flex and flexible circuits replace connectors and cables with one continuous, compact interconnect.</p>
+              <a class="link-arrow link-arrow--copper" href="capabilities.html#fabrication">Explore fabrication <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+            </div>
+            <img class="b-art-fpc" src="assets/img/board-fpc.webp" width="466" height="408" loading="lazy" alt="Flexible printed circuit in amber-orange polyimide with an irregular outline.">
+          </article>
+          <article class="b-card b-card--power reveal" data-spotlight style="--delay:70ms">
+            <img class="b-power-img" src="assets/img/audio-board-photo.webp" width="801" height="565" loading="lazy" alt="Audio amplifier board with large electrolytic capacitors, heatsinks and blue terminals.">
+            <div class="b-content">
+              <div class="b-meta b-meta--copper"><span>04 / Power &amp; thermal</span><span class="b-icon b-icon--copper"><svg class="icon" aria-hidden="true"><use href="#i-thermal"></use></svg></span></div>
+              <h3>Where power becomes heat.</h3>
+              <p>Copper weight, via design and thermal paths planned together — because power stages don&rsquo;t get second chances.</p>
+              <a class="link-arrow link-arrow--copper" href="capabilities.html#fabrication">Explore copper &amp; thermal <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+            </div>
+          </article>
+          <article class="b-card b-card--inspect reveal" data-spotlight style="--delay:140ms">
+            <div class="scan-mini" aria-hidden="true"><img src="assets/img/board-hero.webp" width="1568" height="952" loading="lazy" alt=""></div>
+            <div class="b-content">
+              <div class="b-meta"><span>05 / Test &amp; inspection</span><span class="b-icon"><svg class="icon" aria-hidden="true"><use href="#i-scan"></use></svg></span></div>
+              <h3>Built to be checked.</h3>
+              <p>Inspection is threaded through the line — from paste print to final test.</p>
+              <div class="inspect-chips" aria-label="Inspection methods"><span>SPI</span><span>AOI</span><span>X-RAY</span><span>ICT / FCT</span></div>
+              <a class="link-arrow" href="quality.html">See the quality thread <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-rule" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">02 / Capabilities in motion</span>
+            <h2 id="process-title">From Gerber to <span class="grad">finished board.</span></h2>
+          </div>
+          <p class="lead">Choose a stage to see how engineering, production and verification connect. No black box — just a visible chain of checks.</p>
+        </div>
+        <div class="process-lab reveal" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="Manufacturing stages" aria-orientation="vertical">
+            <button class="tab-btn" type="button" role="tab" id="tab-fabrication" aria-selected="true" aria-controls="panel-fabrication" tabindex="0">
+              <span class="tab-idx">01</span><span><span class="tab-label">Fabrication</span><span class="tab-note">Bare board · stack-up &amp; features</span></span>
+            </button>
+            <button class="tab-btn" type="button" role="tab" id="tab-assembly" aria-selected="false" aria-controls="panel-assembly" tabindex="-1">
+              <span class="tab-idx">02</span><span><span class="tab-label">Assembly</span><span class="tab-note">SMT · through-hole · mixed tech</span></span>
+            </button>
+            <button class="tab-btn" type="button" role="tab" id="tab-inspection" aria-selected="false" aria-controls="panel-inspection" tabindex="-1">
+              <span class="tab-idx">03</span><span><span class="tab-label">Inspection</span><span class="tab-note">SPI · AOI · X-ray · electrical</span></span>
+            </button>
+            <button class="tab-btn" type="button" role="tab" id="tab-handoff" aria-selected="false" aria-controls="panel-handoff" tabindex="-1">
+              <span class="tab-idx">04</span><span><span class="tab-label">Finish &amp; handoff</span><span class="tab-note">Protection · final check · records</span></span>
+            </button>
+          </div>
+          <div class="tab-panels">
+            <section class="tab-panel" id="panel-fabrication" role="tabpanel" aria-labelledby="tab-fabrication" tabindex="0">
+              <div class="panel-media media--fabrication">
+                <img src="assets/img/solder-masks.webp" width="694" height="381" loading="lazy" alt="Five bare printed circuit boards in different solder-mask colours, fanned out against a dark background.">
+                <div class="panel-caption"><div><span class="cap-label">Fabrication / bare board</span><span class="cap-title">Colour is a choice. Control is the constant.</span></div><span class="cap-index">FIG. 01</span></div>
+              </div>
+              <div class="panel-copy">
+                <span class="eyebrow">Stage 01 / Fabrication</span>
+                <h3>Build the board your design actually needs.</h3>
+                <p>Layer architecture, copper weight, materials and surface finish are chosen together. The goal is a stack-up that serves the circuit — not a generic checklist.</p>
+                <ul class="check-list">
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Multilayer, HDI and rigid-flex constructions</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Fine lines, copper pours and thermal paths</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>ENIG, HASL, OSP and other finishes</li>
+                </ul>
+                <a class="link-arrow" href="capabilities.html#fabrication">Explore fabrication <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+              </div>
+            </section>
+            <section class="tab-panel" id="panel-assembly" role="tabpanel" aria-labelledby="tab-assembly" tabindex="0" hidden>
+              <div class="panel-media media--assembly">
+                <img src="assets/img/factory-smt.webp" width="2200" height="1467" loading="lazy" alt="SMT production line with a paste printer, control monitor and placement equipment.">
+                <div class="panel-caption"><div><span class="cap-label">Assembly / SMT line</span><span class="cap-title">Print. Place. Reflow. Inspect.</span></div><span class="cap-index">FIG. 02</span></div>
+              </div>
+              <div class="panel-copy">
+                <span class="eyebrow">Stage 02 / Assembly</span>
+                <h3>Precision at production pace.</h3>
+                <p>Solder paste printing, automated placement and reflow sit alongside through-hole and hand-soldering for mixed-technology boards.</p>
+                <ul class="check-list">
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>SMT placement across fine-pitch and standard packages</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Reflow, wave, selective and hand soldering</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Conformal coating, potting and cleaning</li>
+                </ul>
+                <a class="link-arrow" href="capabilities.html#assembly">Explore assembly <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+              </div>
+            </section>
+            <section class="tab-panel" id="panel-inspection" role="tabpanel" aria-labelledby="tab-inspection" tabindex="0" hidden>
+              <div class="panel-media media--inspect">
+                <img src="assets/img/board-hero.webp" width="1568" height="952" loading="lazy" alt="Dark industrial control board shown under a scanning graphic.">
+                <div class="media-scan" aria-hidden="true"></div>
+                <div class="panel-caption"><div><span class="cap-label">Inspection / In-process</span><span class="cap-title">If it matters later, check it now.</span></div><span class="cap-index">FIG. 03</span></div>
+              </div>
+              <div class="panel-copy">
+                <span class="eyebrow">Stage 03 / Inspection</span>
+                <h3>Catch variables before they travel.</h3>
+                <p>From solder-paste inspection to X-ray and electrical test, verification is built into the route rather than added at the end of the line.</p>
+                <ul class="check-list">
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>3D SPI and AOI at critical checkpoints</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>X-ray inspection of hidden joints</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>In-circuit and functional testing</li>
+                </ul>
+                <a class="link-arrow" href="quality.html">See the quality flow <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+              </div>
+            </section>
+            <section class="tab-panel" id="panel-handoff" role="tabpanel" aria-labelledby="tab-handoff" tabindex="0" hidden>
+              <div class="panel-media media--handoff">
+                <img src="assets/img/worker-boards.webp" width="603" height="766" loading="lazy" alt="Gloved hands in a cleanroom suit holding a panel of green circuit boards.">
+                <div class="panel-caption"><div><span class="cap-label">Handling / Final check</span><span class="cap-title">The last ten percent matters.</span></div><span class="cap-index">FIG. 04</span></div>
+              </div>
+              <div class="panel-copy">
+                <span class="eyebrow">Stage 04 / Finish &amp; handoff</span>
+                <h3>Finish strong. Hand off clean.</h3>
+                <p>Coating, final visual inspection, documentation and packaging bring the build to a confident handoff — not just a box out the door.</p>
+                <ul class="check-list">
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Coating, potting and box-build options</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Final visual inspection and release</li>
+                  <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Build records and inspection documentation</li>
+                </ul>
+                <a class="link-arrow" href="capabilities.html#integration">Explore integration <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-rule" id="industries" aria-labelledby="industries-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">03 / Industries</span>
+            <h2 id="industries-title">Different boards. <span class="grad">Different pressures.</span></h2>
+          </div>
+          <p class="lead">The same disciplined flow, tuned to what makes each product hard to build. Start with the environment your board has to survive.</p>
+        </div>
+        
+    <div class="industry-grid">
+      <a class="industry-card reveal" href="industries-industrial.html" data-spotlight>
+        <div class="industry-art">
+          <span class="industry-no">01 / Industrial control</span>
+          <img class="industry-board" src="assets/img/board-industrial.webp" width="1505" height="840" loading="lazy" alt="Blue industrial control board with connectors, daughterboard headers and a heatsink.">
+        </div>
+        <div class="industry-body">
+          <h3>Industrial control</h3>
+          <p>For factory floors, power stages and always-on systems — where thermal paths, isolation and lifecycle matter as much as the schematic.</p>
+          <span class="link-arrow">Explore industrial control <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+        </div>
+      </a>
+      <a class="industry-card industry-card--copper reveal" href="industries-iot.html" data-spotlight style="--delay:80ms">
+        <div class="industry-art">
+          <span class="industry-no">02 / IoT &amp; telecom</span>
+          <img class="industry-board" src="assets/img/board-iot.webp" width="1576" height="861" loading="lazy" alt="Green IoT board with a GSM/GPRS module, wireless module and microcontroller.">
+        </div>
+        <div class="industry-body">
+          <h3>IoT &amp; telecom</h3>
+          <p>For connected devices and communication hardware — where smaller footprints, RF-aware layouts and clean high-speed paths converge.</p>
+          <span class="link-arrow">Explore IoT &amp; telecom <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+        </div>
+      </a>
+      <a class="industry-card industry-card--copper reveal" href="industries-consumer.html" data-spotlight style="--delay:160ms">
+        <div class="industry-art industry-art--photo">
+          <span class="industry-no">03 / Consumer &amp; audio</span>
+          <img class="industry-board" src="assets/img/audio-board-photo.webp" width="801" height="565" loading="lazy" alt="Audio amplifier board with large capacitors, blue screw terminals and a central heatsink.">
+        </div>
+        <div class="industry-body">
+          <h3>Consumer &amp; audio</h3>
+          <p>For audio and consumer electronics — where dense layouts, fine-pitch assembly and a clean signal matter in equal measure.</p>
+          <span class="link-arrow">Explore consumer &amp; audio <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+        </div>
+      </a>
+    </div>
+      </div>
+    </section>
+
+    <section class="section assurance" id="quality-preview" aria-labelledby="quality-title">
+      <div class="container assurance-grid">
+        <div class="assurance-copy reveal">
+          <span class="eyebrow">04 / Quality, built in</span>
+          <h2 id="quality-title">Every layer,<br><span class="grad">interrogated.</span></h2>
+          <p>Inspection isn&rsquo;t a final gate. It&rsquo;s a thread that runs from incoming materials, through paste print and placement, all the way to electrical test and release.</p>
+          <div class="assurance-signals" aria-label="Inspection checkpoints">
+            <span class="chip">SPI</span><span class="chip">AOI</span><span class="chip">X-RAY</span><span class="chip">ICT / FCT</span>
+          </div>
+          <a class="link-arrow" href="quality.html">Explore the quality flow <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        </div>
+        <div class="check-stack reveal" style="--delay:100ms">
+          <div class="check-row">
+            <span class="num">01</span>
+            <div><h3>Start with what arrives.</h3><p>Bare boards and components checked for condition, identity and solderability.</p></div>
+            <span class="row-mark"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          </div>
+          <div class="check-row">
+            <span class="num">02</span>
+            <div><h3>Check between steps.</h3><p>Paste, placement and hidden joints are inspected before defects travel downstream.</p></div>
+            <span class="row-mark"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          </div>
+          <div class="check-row">
+            <span class="num">03</span>
+            <div><h3>Confirm it works.</h3><p>In-circuit and functional tests verify connectivity, values and operation.</p></div>
+            <span class="row-mark"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          </div>
+          <div class="check-row">
+            <span class="num">04</span>
+            <div><h3>Finish with evidence.</h3><p>Final visual check, documentation and packaging, tied to the build record.</p></div>
+            <span class="row-mark"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="factory-preview" aria-labelledby="factory-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">05 / On the floor</span>
+            <h2 id="factory-title">The proof is on <span class="grad">the floor.</span></h2>
+          </div>
+          <p class="lead">Good manufacturing looks quiet: a paste printer doing its job, a screen updating, a gloved hand checking a panel. Look closer at where consistency is made.</p>
+        </div>
+        <div class="factory-mosaic reveal">
+          <figure class="factory-tile factory-tile--main">
+            <img src="assets/img/factory-smt.webp" width="2200" height="1467" loading="lazy" alt="SMT production line with a solder-paste printer, monitor and placement equipment extending down the line.">
+            <figcaption class="factory-caption">
+              <span class="cap-label">01 / SMT line</span>
+              <h3>Follow the line from paste to placement.</h3>
+              <p>Print, place and inspect — consecutive stages in one continuous route.</p>
+            </figcaption>
+          </figure>
+          <div class="factory-side">
+            <figure class="factory-tile factory-tile--side factory-tile--print">
+              <img src="assets/img/factory-print.webp" width="1800" height="1200" loading="lazy" alt="Close view of a solder-paste printer beside a Yamaha placement machine.">
+              <figcaption class="factory-caption">
+                <span class="cap-label">02 / Print &amp; place</span>
+                <h3>Where the process begins.</h3>
+                <p>Paste printing flows directly into placement.</p>
+              </figcaption>
+            </figure>
+            <figure class="factory-tile factory-tile--side factory-tile--hands">
+              <img src="assets/img/worker-boards.webp" width="603" height="766" loading="lazy" alt="Gloved hands holding a panel of completed green circuit boards.">
+              <figcaption class="factory-caption">
+                <span class="cap-label">03 / Hands-on</span>
+                <h3>Care you can see.</h3>
+                <p>Skilled hands handle and check what machines produce.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="mt-md reveal"><a class="link-arrow" href="factory.html">Step inside the factory <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+      </div>
+    </section>
+
+    <section class="section section--tight section-rule" aria-label="Start a quote request">
+      <div class="container">
+        
+      <div class="cta-bento reveal">
+        <div class="cta-copy">
+          <span class="eyebrow">RFQ / Ready when you are</span>
+          <h2>Have a demanding board? Bring us the complexity.</h2>
+          <p>Tell us what you&rsquo;re building, share a Gerber or BOM if you have one, and start the conversation.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-dark btn-lg" href="rfq.html">Start your RFQ <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <a class="btn btn-outline-dark btn-lg" href="resources.html#rfq-readiness">Prepare your files</a>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+  
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/img/huaxing-logo-white.png" width="350" height="100" alt="HUAXING" loading="lazy">
+        <p>Advanced PCBA manufacturing for industrial control, IoT, telecom and audio — presented through one connected, engineering-minded process.</p>
+        <div class="footer-status">Prototype content · specifications, certificates and imagery require verification before publication.</div>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="capabilities.html">Capabilities</a></li><li><a href="industries.html">Industries</a></li><li><a href="quality.html">Quality</a></li><li><a href="factory.html">Factory</a></li><li><a href="resources.html">Resources</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Plan your build</h3>
+        <ul>
+          <li><a href="resources.html#rfq-readiness">RFQ readiness checklist</a></li>
+          <li><a href="resources.html#dfm-checklist">DFM questions</a></li>
+          <li><a href="rfq.html">Start an RFQ</a></li>
+          <li><a href="privacy.html">Privacy notice</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© <span data-year>2026</span> HUAXING PCBA · Concept prototype for design review.</div>
+      <div class="footer-meta">
+        <span>Shenzhen · China</span>
+        <a href="privacy.html">Prototype privacy</a>
+        <a class="to-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>

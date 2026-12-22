@@ -1,0 +1,42 @@
+HUAXING PCBA — RFQ READINESS CHECKLIST
+Concept resource for design review
+========================================
+
+You do not need a perfect package to start a conversation. Gather what you have.
+
+01  DRAWINGS AND FAB NOTES
+    Gerber or ODB++ data, plus stack-up, board dimensions, layer count,
+    impedance requirements and surface finish.
+
+02  A BOM THAT SAYS WHAT MATTERS
+    Manufacturer part numbers, quantity per board, approved alternates,
+    and any parts already on order or consigned.
+
+03  QUANTITIES AND BUILD STAGE
+    Prototype, pilot or production volumes — and a simple forecast for
+    the batches that come after the first one.
+
+04  TEST EXPECTATIONS
+    Basic opens and shorts, in-circuit test, functional test, or any
+    special inspection requirement.
+
+05  SPECIAL HANDLING
+    Conformal coating, potting, cleaning, serialisation, firmware
+    loading or anything else that happens after soldering.
+
+06  COMMERCIAL CONTEXT
+    Target delivery window, shipping destination, and the documentation
+    your team needs for incoming inspection.
+
+----------------------------------------
+A ROUGH NUMBER IS ENOUGH
+
+"Twenty-five prototypes now, with a pilot run if they pass" tells a
+manufacturer more than a blank quantity field. The same goes for timing:
+an honest target is better than an arbitrary one.
+
+Start your RFQ: rfq.html
+Read the full guide: resources.html#rfq-readiness
+
+Prototype resource — specifications and service commitments require
+company verification before publication.
