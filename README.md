@@ -2,6 +2,13 @@
 
 A dependency-free, static 11-page website prototype that turns the supplied PCBA material pack into a focused English-first manufacturing capability and RFQ experience.
 
+## Live deployment
+
+- Public site: **https://200412196.github.io/huaxing-pcba-website/**
+- Source repository: **https://github.com/200412196/huaxing-pcba-website**
+- Hosting: GitHub Pages, built from the `main` branch root and served as a project site under `/huaxing-pcba-website/`.
+- All page, asset, font and checklist references are relative, so the site works under the repository subpath with no build step. The `.nojekyll` marker keeps GitHub Pages from running Jekyll on the static payload.
+
 ## Preview locally
 
 From this folder:
