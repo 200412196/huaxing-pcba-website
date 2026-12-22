@@ -8,7 +8,13 @@
 
   /* Sticky header state */
   if (header) {
-    const setHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+    let headerScrolled = false;
+    const setHeader = () => {
+      const next = window.scrollY > 8;
+      if (next === headerScrolled) return;
+      headerScrolled = next;
+      header.classList.toggle("is-scrolled", next);
+    };
     setHeader();
     window.addEventListener("scroll", setHeader, { passive: true });
   }
@@ -26,8 +32,6 @@
       const label = navToggle.querySelector(".sr-only");
       if (label) label.textContent = open ? "Close menu" : "Open menu";
     };
-
-    setMenu(false);
 
     navToggle.addEventListener("click", () => {
       const open = navToggle.getAttribute("aria-expanded") !== "true";
@@ -90,8 +94,12 @@
     };
 
     let current = tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true");
-    if (current < 0) current = 0;
-    activate(current);
+    /* The server-rendered markup already exposes the first tab and its panel;
+       only touch the DOM here when a missing selection needs repairing. */
+    if (current < 0) {
+      current = 0;
+      activate(current);
+    }
 
     tabs.forEach((tab, index) => {
       tab.addEventListener("click", () => activate(index));
@@ -178,7 +186,8 @@
 
   /* Footer year */
   document.querySelectorAll("[data-year]").forEach((node) => {
-    node.textContent = String(new Date().getFullYear());
+    const year = String(new Date().getFullYear());
+    if (node.textContent !== year) node.textContent = year;
   });
 
   /* Optional print buttons on resource guides */

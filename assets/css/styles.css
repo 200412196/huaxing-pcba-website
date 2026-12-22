@@ -6872,6 +6872,17 @@ fieldset[aria-invalid="true"] .choice {
    Motion preferences & print
    -------------------------------------------------------------------------- */
 
+/* The opening hero is laid out immediately; below-the-fold sections defer
+   style, layout and paint work until they approach the viewport. The intrinsic
+   estimate keeps the scrollbar stable before a section is first rendered. */
+@supports (content-visibility: auto) {
+  main > section:not(:first-of-type),
+  .site-footer {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--defer-h, 760px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
