@@ -1,4 +1,4 @@
-/* HUAXING PCBA — local-only, four-step RFQ prototype.
+/* 蛋挞！ — local-only, four-step RFQ prototype.
    No fetch(), no storage, no analytics. Files and contact details stay in memory. */
 (() => {
   "use strict";
@@ -377,7 +377,7 @@
 
   const buildSummary = (payload, reference) => {
     const lines = [
-      "HUAXING PCBA — PROTOTYPE RFQ SUMMARY",
+      "蛋挞！ — PROTOTYPE RFQ SUMMARY",
       "====================================",
       `Reference: ${reference}`,
       `Generated: ${new Date().toLocaleString()}`,
@@ -409,7 +409,7 @@
     const payload = getPayload();
     const suffix = Math.random().toString(36).slice(2, 6).toUpperCase();
     const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, "");
-    currentReference = `HX-PROTO-${stamp}-${suffix}`;
+    currentReference = `DT-PROTO-${stamp}-${suffix}`;
     pendingSummary = buildSummary(payload, currentReference);
 
     form.hidden = true;
@@ -428,7 +428,7 @@
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `HUAXING_RFQ_${currentReference || "PROTOTYPE"}.txt`;
+      link.download = `DANTA_RFQ_${currentReference || "PROTOTYPE"}.txt`;
       document.body.appendChild(link);
       link.click();
       link.remove();

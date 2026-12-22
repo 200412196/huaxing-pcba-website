@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="268" height="96" viewBox="0 0 268 96" role="img" aria-labelledby="dt-title">
+  <title id="dt-title">蛋挞 PCBA</title>
+  <defs>
+    <radialGradient id="dt-custard" cx="35%" cy="28%" r="80%">
+      <stop offset="0" stop-color="#FFF9C7"/>
+      <stop offset=".32" stop-color="#FFE784"/>
+      <stop offset=".67" stop-color="#F8C653"/>
+      <stop offset="1" stop-color="#DF902D"/>
+    </radialGradient>
+    <linearGradient id="dt-crust" x1="10" y1="4" x2="84" y2="93" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFE0A0"/>
+      <stop offset=".24" stop-color="#F9B968"/>
+      <stop offset=".55" stop-color="#E59245"/>
+      <stop offset=".82" stop-color="#C96B2D"/>
+      <stop offset="1" stop-color="#9E4520"/>
+    </linearGradient>
+    <radialGradient id="dt-spot" cx="35%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#9D5226"/>
+      <stop offset=".6" stop-color="#6A2E13"/>
+      <stop offset="1" stop-color="#3D180B"/>
+    </radialGradient>
+    <linearGradient id="dt-bang" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E2FF8A"/>
+      <stop offset=".55" stop-color="#C9F36A"/>
+      <stop offset="1" stop-color="#9FE53C"/>
+    </linearGradient>
+  </defs>
+  <g>
+      <g fill="url(#dt-crust)">
+        <circle cx="48.00" cy="14.00" r="9"/><circle cx="62.75" cy="17.37" r="9"/><circle cx="74.58" cy="26.80" r="9"/><circle cx="81.15" cy="40.43" r="9"/><circle cx="81.15" cy="55.57" r="9"/><circle cx="74.58" cy="69.20" r="9"/><circle cx="62.75" cy="78.63" r="9"/><circle cx="48.00" cy="82.00" r="9"/><circle cx="33.25" cy="78.63" r="9"/><circle cx="21.42" cy="69.20" r="9"/><circle cx="14.85" cy="55.57" r="9"/><circle cx="14.85" cy="40.43" r="9"/><circle cx="21.42" cy="26.80" r="9"/><circle cx="33.25" cy="17.37" r="9"/>
+        <circle cx="48" cy="48" r="34.2"/>
+      </g>
+      <g fill="none"><path d="M48.00 13.00 L48.00 6.80" stroke="#FFE8B4" stroke-opacity="0.20" stroke-width="1.15" stroke-linecap="round"/><path d="M63.19 16.47 L65.88 10.88" stroke="#FFE8B4" stroke-opacity="0.20" stroke-width="1.15" stroke-linecap="round"/><path d="M75.36 26.18 L80.21 22.31" stroke="#FFE8B4" stroke-opacity="0.20" stroke-width="1.15" stroke-linecap="round"/><path d="M82.12 40.21 L88.17 38.83" stroke="#FFE8B4" stroke-opacity="0.20" stroke-width="1.15" stroke-linecap="round"/><path d="M82.12 55.79 L88.17 57.17" stroke="#FFE8B4" stroke-opacity="0.20" stroke-width="1.15" stroke-linecap="round"/><path d="M75.36 69.82 L80.21 73.69" stroke="#FFE8B4" stroke-opacity="0.20" stroke-width="1.15" stroke-linecap="round"/><path d="M63.19 79.53 L65.88 85.12" stroke="#FFE8B4" stroke-opacity="0.11" stroke-width="1.15" stroke-linecap="round"/><path d="M48.00 83.00 L48.00 89.20" stroke="#FFE8B4" stroke-opacity="0.11" stroke-width="1.15" stroke-linecap="round"/><path d="M32.81 79.53 L30.12 85.12" stroke="#FFE8B4" stroke-opacity="0.11" stroke-width="1.15" stroke-linecap="round"/><path d="M20.64 69.82 L15.79 73.69" stroke="#FFE8B4" stroke-opacity="0.11" stroke-width="1.15" stroke-linecap="round"/><path d="M13.88 55.79 L7.83 57.17" stroke="#FFE8B4" stroke-opacity="0.11" stroke-width="1.15" stroke-linecap="round"/><path d="M13.88 40.21 L7.83 38.83" stroke="#FFE8B4" stroke-opacity="0.11" stroke-width="1.15" stroke-linecap="round"/><path d="M20.64 26.18 L15.79 22.31" stroke="#FFE8B4" stroke-opacity="0.11" stroke-width="1.15" stroke-linecap="round"/><path d="M32.81 16.47 L30.12 10.88" stroke="#FFE8B4" stroke-opacity="0.20" stroke-width="1.15" stroke-linecap="round"/></g>
+      <circle cx="48" cy="48" r="29.2" fill="url(#dt-custard)"/>
+      <circle cx="48" cy="48" r="29.0" fill="none" stroke="#A34E21" stroke-opacity=".36" stroke-width="2"/>
+      <circle cx="48" cy="48" r="21" fill="none" stroke="#FFF3B0" stroke-opacity=".28" stroke-width="1.1" stroke-dasharray="68 64" transform="rotate(-56 48 48)"/>
+      <path d="M29.7 41.4 A20 20 0 0 1 44.1 28.3" fill="none" stroke="#FFFDE2" stroke-opacity=".66" stroke-width="2.1" stroke-linecap="round"/>
+      <!-- Caramelised "vias": one plated in signal acid green -->
+      <circle cx="58.2" cy="36.8" r="4.15" fill="url(#dt-spot)"/>
+      <circle cx="58.2" cy="36.8" r="6.25" fill="none" stroke="#C9F36A" stroke-opacity=".96" stroke-width="1.35"/>
+      <circle cx="57.15" cy="35.55" r=".95" fill="#FFEDB1" opacity=".8"/>
+      <circle cx="39.1" cy="53.6" r="3.25" fill="url(#dt-spot)" opacity=".93"/>
+      <circle cx="39.1" cy="53.6" r="4.35" fill="none" stroke="#A95121" stroke-opacity=".7" stroke-width="1.05"/>
+      <circle cx="38.2" cy="52.55" r=".72" fill="#FFE5A0" opacity=".65"/>
+      <circle cx="56.4" cy="58" r="2.25" fill="#7B3A18" opacity=".8"/>
+      <circle cx="43.7" cy="39.5" r="1.35" fill="#9C5120" opacity=".66"/>
+    </g>
+  <g aria-label="蛋挞">
+    <path transform="translate(112.00 68.50) scale(0.064 -0.064)" d="M425 752H569V486H425ZM100 819H834V703H100ZM798 819H820L843 824L951 798Q933 748 909.5 697Q886 646 864 610L737 643Q754 674 771 718.5Q788 763 798 802ZM505 671H785V575H505ZM294 636Q320 594 362.5 574.5Q405 555 465 550Q525 545 601 545Q622 545 658.5 545Q695 545 739.5 545Q784 545 829.5 545.5Q875 546 914.5 547Q954 548 980 549Q971 535 961.5 512Q952 489 945 465Q938 441 934 422H863H599Q496 422 420.5 434.5Q345 447 291.5 487Q238 527 202 608ZM268 258V215H719V258ZM131 362H866V111H131ZM429 408H573V-15H429ZM54 58Q123 57 213 57Q303 57 408 57Q513 57 625 58Q737 59 849 60L843 -45Q705 -51 563.5 -57Q422 -63 293 -67.5Q164 -72 62 -75ZM652 83 743 161Q783 134 827.5 101.5Q872 69 912 37.5Q952 6 980 -18L887 -108Q859 -82 819 -48Q779 -14 735 20.5Q691 55 652 83ZM207 696 340 662Q302 558 237 469Q172 380 83 324Q78 341 66 367Q54 393 40.5 419.5Q27 446 16 462Q81 500 131 561Q181 622 207 696Z" fill="#F7F4E8"/><path transform="translate(174.98 68.50) scale(0.064 -0.064)" d="M29 353Q84 367 159 389.5Q234 412 310 436L335 304Q267 280 195.5 256Q124 232 62 211ZM44 672H328V535H44ZM124 855H256V59Q256 12 247.5 -16.5Q239 -45 213 -62Q188 -79 152 -84.5Q116 -90 67 -90Q65 -63 54.5 -23.5Q44 16 31 44Q55 43 77 43Q99 43 108 43Q117 43 120.5 46.5Q124 50 124 60ZM519 542V64H387V409H332V542ZM329 776 433 837Q466 797 497.5 749Q529 701 546 665L436 594Q426 619 408.5 650.5Q391 682 370.5 715Q350 748 329 776ZM458 130Q482 130 506 114.5Q530 99 565 81Q605 59 655 51Q705 43 765 43Q794 43 834 44.5Q874 46 915 49.5Q956 53 988 58Q982 41 975 16.5Q968 -8 963.5 -32.5Q959 -57 958 -74Q936 -76 901.5 -77.5Q867 -79 830 -80Q793 -81 761 -81Q696 -81 645.5 -69.5Q595 -58 549 -33Q519 -16 495.5 -0.5Q472 15 456 15Q443 15 426.5 -3Q410 -21 393.5 -47Q377 -73 363 -98L280 26Q325 71 373 100.5Q421 130 458 130ZM682 855H811V661Q811 600 805 525.5Q799 451 780.5 371.5Q762 292 726 214.5Q690 137 630 70Q614 90 584.5 116Q555 142 529 158Q583 214 614 281Q645 348 659.5 417.5Q674 487 678 550.5Q682 614 682 662ZM542 630H957V491H542ZM690 440 791 502Q825 446 859.5 381.5Q894 317 923 255.5Q952 194 966 146L854 72Q844 108 826.5 153.5Q809 199 786.5 248.5Q764 298 739 347Q714 396 690 440Z" fill="#F7F4E8"/>
+    <path transform="translate(230.65 72.0) scale(0.079 -0.079)" d="M188 266 158 582 152 748H348L342 582L312 266ZM250 -12Q205 -12 176.5 17Q148 46 148 90Q148 134 177 162Q206 190 250 190Q294 190 323 162Q352 134 352 90Q352 46 323 17Q294 -12 250 -12Z" fill="url(#dt-bang)"/>
+  </g>
+</svg>

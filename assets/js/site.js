@@ -1,4 +1,4 @@
-/* HUAXING PCBA — shared, dependency-free interactions. */
+/* 蛋挞！ — shared, dependency-free interactions. */
 (() => {
   "use strict";
 

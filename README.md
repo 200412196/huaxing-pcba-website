@@ -1,6 +1,13 @@
-# HUAXING PCBA — Dark Current / 暗场电流
+# 蛋挞！ — Dark Current / 暗场电流
 
 A dependency-free, static 11-page website prototype that turns the supplied PCBA material pack into a focused English-first manufacturing capability and RFQ experience.
+
+## Brand identity
+
+- The brand name is **蛋挞！** (English descriptor: **EGG TART PCBA**).
+- The combination mark pairs a custom top-down egg-tart pictogram with an outlined 蛋挞！ wordmark. Caramelised "vias" in the custard and one acid-green plated ring connect the pastry name to PCB manufacturing; copper, custard gold, ivory and signal green carry the existing Dark Current palette.
+- [danta-logo.svg](assets/img/danta-logo.svg) is the primary horizontal lockup; [danta-mark.svg](assets/img/danta-mark.svg) is the standalone pictogram and SVG favicon source; `favicon.png` is the 512px icon.
+- All marks are local vectors with font outlines expanded to paths, so no brand font install is required. The site files are generated from `../_work/build_site.py`; the vector outlines are produced by `../_work/make_logo.py`.
 
 ## Live deployment
 
