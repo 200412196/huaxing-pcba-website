@@ -1,0 +1,23 @@
+# 蛋挞！ / EGG TART PCBA
+
+> English-first PCB fabrication and assembly website for industrial control, IoT, telecom, consumer electronics and audio.
+
+Important: this is currently a design and interaction prototype. The RFQ form runs locally in the browser and does not transmit or upload data.
+
+## Pages
+
+- [Home](https://200412196.github.io/huaxing-pcba-website/): Advanced PCBA capabilities, process, industries, quality, factory and RFQ entry.
+- [Capabilities](https://200412196.github.io/huaxing-pcba-website/capabilities.html): PCB fabrication, SMT and through-hole assembly, inspection and test, turnkey integration.
+- [Industries](https://200412196.github.io/huaxing-pcba-website/industries.html): Overview of industrial control, IoT and telecom, consumer electronics and audio.
+- [Industrial control](https://200412196.github.io/huaxing-pcba-website/industries-industrial.html): PCBA considerations for PLCs, motor drives, gateways and always-on controllers.
+- [IoT and telecom](https://200412196.github.io/huaxing-pcba-website/industries-iot.html): Miniaturisation, RF and high-speed layout considerations for IoT and telecom hardware.
+- [Consumer electronics and audio](https://200412196.github.io/huaxing-pcba-website/industries-consumer.html): Analog audio, fine-pitch assembly and routes from prototype to volume.
+- [Quality](https://200412196.github.io/huaxing-pcba-website/quality.html): Six quality checkpoints from incoming checks through inspection and final release.
+- [Factory](https://200412196.github.io/huaxing-pcba-website/factory.html): Selected production-floor views: SMT line, paste printing, inspection station and hands-on finishing.
+- [Resources](https://200412196.github.io/huaxing-pcba-website/resources.html): RFQ readiness guide, six DFM questions and downloadable printable checklists.
+- [Start an RFQ](https://200412196.github.io/huaxing-pcba-website/rfq.html): A four-step local-only prototype for outlining a PCB or PCBA project.
+- [Privacy notice](https://200412196.github.io/huaxing-pcba-website/privacy.html): How the prototype handles form data locally in the browser.
+
+## Resources
+
+- [Sitemap](https://200412196.github.io/huaxing-pcba-website/sitemap.xml)

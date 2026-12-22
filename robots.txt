@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://200412196.github.io/huaxing-pcba-website/sitemap.xml

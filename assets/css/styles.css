@@ -5,21 +5,21 @@
 
 @font-face {
   font-family: "Space Grotesk";
-  src: url("../fonts/SpaceGrotesk-VF.ttf") format("truetype");
+  src: url("../fonts/SpaceGrotesk-VF.woff2") format("woff2");
   font-weight: 300 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Manrope";
-  src: url("../fonts/Manrope-VF.ttf") format("truetype");
+  src: url("../fonts/Manrope-VF.woff2") format("woff2");
   font-weight: 200 800;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("../fonts/JetBrainsMono-VF.ttf") format("truetype");
+  src: url("../fonts/JetBrainsMono-VF.woff2") format("woff2");
   font-weight: 100 800;
   font-style: normal;
   font-display: swap;
