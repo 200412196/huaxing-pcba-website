@@ -2609,6 +2609,10 @@ code {
   gap: 0.6rem 1.3rem;
 }
 
+.footer-bottom .footer-email {
+  color: rgba(234, 242, 233, 0.75);
+}
+
 .footer-bottom a {
   color: rgba(234, 242, 233, 0.75);
   text-decoration: none;

@@ -102,5 +102,6 @@ The RFQ sends real email through FormSubmit and records the inquiry in the class
 - No unverified numeric capacity/yield claims, trade-show logos or expired certificates are published on the site.
 - Equipment/product brands visible inside photos belong to their respective owners. Final image rights, captions, claims, company identity and certificates must be verified by the company before publication.
 - For production, consider a first-party CRM/backend, approved retention policy and legal review of the privacy notice. Files still require a separate secure upload channel; direct email is `3255141963@qq.com`.
+- Per the sxd25 inquiry checklist, the contact email appears as plain text and in Organization schema only; no page contains a `mailto:` link. Inquiries use the validated RFQ form, which includes the hidden `_honey` field.
 
 See the workspace deliverables for the full content audit and handoff notes.

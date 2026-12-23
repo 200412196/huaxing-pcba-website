@@ -9,15 +9,15 @@
     .page-about main > section:nth-of-type(3) {
       --defer-h: 324px;
     }
+    .page-about main > section:nth-of-type(4) {
+      --defer-h: 338px;
+    }
     .page-about main > section:nth-of-type(5),
     .page-capabilities main > section:nth-of-type(7),
     .page-home main > section:nth-of-type(7),
     .page-industry--consumer main > section:nth-of-type(3),
     .page-quality main > section:nth-of-type(5) {
       --defer-h: 353px;
-    }
-    .page-about main > section:nth-of-type(4) {
-      --defer-h: 355px;
     }
     .site-footer {
       --defer-h: 373px;
@@ -149,11 +149,11 @@
     .page-industry--industrial main > section:nth-of-type(5) {
       --defer-h: 450px;
     }
+    .page-about main > section:nth-of-type(4) {
+      --defer-h: 560px;
+    }
     .page-industries main > section:nth-of-type(4) {
       --defer-h: 570px;
-    }
-    .page-about main > section:nth-of-type(4) {
-      --defer-h: 578px;
     }
     .page-industry--consumer main > section:nth-of-type(3),
     .page-industry--iot main > section:nth-of-type(3) {
@@ -265,7 +265,7 @@
       --defer-h: 674px;
     }
     .page-about main > section:nth-of-type(4) {
-      --defer-h: 695px;
+      --defer-h: 677px;
     }
     .page-industry--industrial main > section:nth-of-type(5) {
       --defer-h: 700px;
