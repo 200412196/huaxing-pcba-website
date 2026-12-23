@@ -840,7 +840,7 @@ code {
 .hero-lead {
   max-width: 38em;
   margin-top: clamp(1.35rem, 2.2vw, 1.85rem);
-  color: rgba(234, 242, 233, 0.72);
+  color: rgba(234, 242, 233, 0.86);
   font-size: clamp(1.03rem, 1.25vw, 1.2rem);
   font-weight: 500;
   line-height: 1.72;
@@ -2395,7 +2395,7 @@ code {
 
 .factory-caption p {
   margin-top: 0.35rem;
-  color: rgba(234, 242, 233, 0.72);
+  color: rgba(234, 242, 233, 0.86);
   font-size: 0.86rem;
   font-weight: 500;
   line-height: 1.55;
@@ -4382,7 +4382,7 @@ code {
 
 .shot-caption p {
   margin-top: 0.32rem;
-  color: rgba(234, 242, 233, 0.72);
+  color: rgba(234, 242, 233, 0.86);
   font-size: 0.85rem;
   font-weight: 500;
   line-height: 1.55;
@@ -7150,4 +7150,114 @@ fieldset[aria-invalid="true"] .choice {
     background: #f3f5ef !important;
     border-color: #b7c2ba !important;
   }
+}
+
+/* Footer factory weather chip (Open-Meteo, no key; cached locally 30 minutes) */
+.footer-weather {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.42rem 0.72rem;
+  border: 1px solid rgba(var(--acid-rgb), 0.24);
+  border-radius: 999px;
+  color: rgba(234, 242, 233, 0.9);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  line-height: 1.45;
+}
+
+.footer-weather::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--acid);
+  box-shadow: 0 0 10px rgba(var(--acid-rgb), 0.8);
+}
+
+.footer-weather[hidden] {
+  display: none;
+}
+
+/* Hero interactive circuit network */
+.circuit-net {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+@media (max-width: 900px) {
+  .circuit-net {
+    display: none;
+  }
+}
+
+/* 404 page: pixel QA bot + broken trace figure */
+.lost-bot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(150px, 17vw, 224px);
+  height: auto;
+  transform: translate(-50%, -52%);
+  image-rendering: pixelated;
+  filter: drop-shadow(0 16px 34px rgba(0, 0, 0, 0.45));
+}
+
+.lost-figure {
+  position: absolute;
+  left: 8%;
+  bottom: 1.4rem;
+  width: 84%;
+  height: auto;
+  opacity: 0.8;
+}
+
+.lost-caption {
+  position: absolute;
+  left: 1.35rem;
+  bottom: 1.05rem;
+  margin: 0;
+  color: rgba(234, 242, 233, 0.86);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* 404: 3D egg-tart mascot stage */
+.tart-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+}
+
+.tart-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  outline: none;
+}
+
+.tart-canvas:active {
+  cursor: grabbing;
+}
+
+.tart-fallback {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -54%);
 }

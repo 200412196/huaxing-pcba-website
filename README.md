@@ -1,6 +1,6 @@
 # 蛋挞！ — Dark Current / 暗场电流
 
-A dependency-free, static 12-page website that turns the supplied PCBA material pack into a focused English-first manufacturing capability and RFQ experience.
+A self-contained, static 12-page website with a branded 404 that turns the supplied PCBA material pack into a focused English-first manufacturing capability and RFQ experience.
 
 ## Brand identity
 
@@ -52,6 +52,7 @@ The site also works when opened directly from disk, but a local HTTP server is r
 | `rfq.html` | Four-step RFQ with validation, file-name list, review, real email + class-registry delivery and a downloadable copy |
 | `privacy.html` | Plain-language description of how the live inquiry form handles data |
 | `about.html` | About EGG TART PCBA: capabilities, location, approach and direct contact |
+| `404.html` | Branded GitHub Pages not-found page: draggable 3D egg-tart mascot (local Three.js), return-home and RFQ routes |
 
 ## Interactions
 
@@ -63,7 +64,8 @@ The site also works when opened directly from disk, but a local HTTP server is r
 - Capabilities, quality, resources and the industries hub include direct-answer blocks; the industries hub adds a four-profile comparison table and expanded process guidance.
 - Page H1s lead with the service or industry keyword while retaining the original brand slogans as secondary lines. Search titles use the English `| EGG TART PCBA` suffix.
 - On **Send inquiry**, `rfq.js` sends two HTTPS POST requests in parallel: (1) FormSubmit's AJAX endpoint for `3255141963@qq.com`, which emails the site owner's QQ inbox; and (2) the class unified inquiry system at `inquiry-proxy.cpu152650311.workers.dev/inquiry` with `source: "李英华"`, visitor name/email/company, composed project brief, `site_url`, `page`, and `_honey`. The class request tries the registry directly first; if that network request fails, the identical JSON body is delivered through the disclosed CORS relay `api.cors.syrins.tech` (maximum 8s direct wait, 20s relay wait). The page shows success only when both delivery channels accept the inquiry.
-- Selected files are read locally for **name and size only** and never uploaded or included in the email. No cookies, analytics or local/session storage are used; a generated copy stays in page memory until reset/close.
+- Selected files are read locally for **name and size only** and never uploaded or included in the email. The RFQ uses no cookies, analytics or local/session storage; a generated copy stays in page memory until reset/close. Separately, the footer weather chip caches only temperature, humidity and timestamp from Open-Meteo in `localStorage["danta-weather-v1"]` for 30 minutes and contains no form data.
+- `assets/js/site.js` adds the reactive hero circuit canvas and the footer weather chip. The branded `404.html` uses a locally vendored Three.js r170 module (`assets/js/vendor/three.module.min.js`, MIT licence alongside) for the draggable egg-tart mascot; the fallback is the local vector mark, with no external avatar service.
 - FormSubmit email activation for `3255141963@qq.com` has been completed. If the SMTP relay ever reports activation pending or either service is unreachable, the form reports an error instead of a false success.
 
 ## Design system
