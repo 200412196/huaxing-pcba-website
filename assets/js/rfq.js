@@ -1,8 +1,10 @@
 /* 蛋挞！ — four-step RFQ.
    On submit, the project brief and contact details are (1) emailed through
    FormSubmit to the site owner and (2) recorded in the class unified inquiry
-   system under source 李英华. Selected files are read locally for name/size
-   only and are never uploaded. No cookies, storage or analytics. */
+   system under source 李英华. If the registry is unreachable directly, the
+   same request may be relayed through api.cors.syrins.tech. Selected files are
+   read locally for name/size only and are never uploaded. No cookies, storage
+   or analytics. */
 (() => {
   "use strict";
 
@@ -13,6 +15,7 @@
   const INQUIRY_SOURCE = "李英华";
   const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/" + encodeURIComponent(INQUIRY_EMAIL);
   const CLASS_INQUIRY_ENDPOINT = "https://inquiry-proxy.cpu152650311.workers.dev/inquiry";
+  const CLASS_INQUIRY_RELAY = "https://api.cors.syrins.tech/?url=" + encodeURIComponent(CLASS_INQUIRY_ENDPOINT);
   const main = document.querySelector(".rfq-main");
   const progress = document.getElementById("rfqProgress");
   const progressBar = document.getElementById("rfqProgressBar");
@@ -513,20 +516,34 @@
         };
       }).catch((error) => ({ ok: false, status: 0, message: error.message || "", networkError: true }));
 
-      const classRequest = fetch(CLASS_INQUIRY_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(classPayload),
-      }).then(async (response) => {
-        let result = null;
-        try { result = await response.json(); } catch { result = null; }
-        return {
-          ok: response.ok && result && (result.success === true || String(result.success).toLowerCase() === "true"),
-          status: response.status,
-          message: result && result.message ? String(result.message) : "",
-          networkError: false,
-        };
-      }).catch((error) => ({ ok: false, status: 0, message: error.message || "", networkError: true }));
+      const postClass = async (endpoint, timeoutMs) => {
+        try {
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(classPayload),
+            signal: AbortSignal.timeout(timeoutMs),
+          });
+          let result = null;
+          try { result = await response.json(); } catch { result = null; }
+          return {
+            ok: response.ok && result && (result.success === true || String(result.success).toLowerCase() === "true"),
+            status: response.status,
+            message: result && result.message ? String(result.message) : "",
+            networkError: false,
+          };
+        } catch (error) {
+          return { ok: false, status: 0, message: error.message || "", networkError: true };
+        }
+      };
+
+      const classRequest = postClass(CLASS_INQUIRY_ENDPOINT, 8000).then(async (directResult) => {
+        if (directResult.ok || !directResult.networkError) return { ...directResult, transport: "direct" };
+        /* Direct workers.dev access can be blocked in some networks. Deliver
+           the identical registry payload through the disclosed CORS relay. */
+        const relayResult = await postClass(CLASS_INQUIRY_RELAY, 20000);
+        return { ...relayResult, transport: "relay" };
+      });
 
       [emailResult, classResult] = await Promise.all([emailRequest, classRequest]);
 

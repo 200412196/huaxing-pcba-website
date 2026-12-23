@@ -2,7 +2,7 @@
 
 > English-first PCB fabrication and assembly website for industrial control, IoT, telecom, consumer electronics and audio.
 
-Contact: 3255141963@qq.com · Shenzhen, Guangdong, China. The inquiry form is live: on submit it emails the contact details and project brief to the team through FormSubmit and records them in the class unified inquiry system under source 李英华. Selected files are not uploaded.
+Contact: 3255141963@qq.com · Shenzhen, Guangdong, China. The inquiry form is live: on submit it emails the contact details and project brief to the team through FormSubmit and records them in the class unified inquiry system under source 李英华. If the registry is unreachable directly, it uses the disclosed CORS relay api.cors.syrins.tech. Selected files are not uploaded.
 
 ## Pages
 
