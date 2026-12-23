@@ -487,6 +487,8 @@
       page: window.location.pathname,
       _honey: honey ? honey.value : "",
     };
+    const emailFormBody = new URLSearchParams();
+    Object.keys(emailPayload).forEach((key) => emailFormBody.append(key, String(emailPayload[key])));
 
     sending = true;
     if (submitBtn) submitBtn.disabled = true;
@@ -498,8 +500,8 @@
     try {
       const emailRequest = fetch(FORMSUBMIT_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(emailPayload),
+        headers: { Accept: "application/json" },
+        body: emailFormBody,
       }).then(async (response) => {
         let result = null;
         try { result = await response.json(); } catch { result = null; }
