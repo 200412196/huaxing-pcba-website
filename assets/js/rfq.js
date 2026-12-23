@@ -1,7 +1,8 @@
 /* 蛋挞！ — four-step RFQ.
-   On submit, the project brief and contact details are emailed through
-   FormSubmit. Selected files are read locally for name/size only and are
-   never uploaded. No cookies, storage or analytics. */
+   On submit, the project brief and contact details are (1) emailed through
+   FormSubmit to the site owner and (2) recorded in the class unified inquiry
+   system under source 李英华. Selected files are read locally for name/size
+   only and are never uploaded. No cookies, storage or analytics. */
 (() => {
   "use strict";
 
@@ -9,7 +10,9 @@
   if (!form) return;
 
   const INQUIRY_EMAIL = "3255141963@qq.com";
+  const INQUIRY_SOURCE = "李英华";
   const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/" + encodeURIComponent(INQUIRY_EMAIL);
+  const CLASS_INQUIRY_ENDPOINT = "https://inquiry-proxy.cpu152650311.workers.dev/inquiry";
   const main = document.querySelector(".rfq-main");
   const progress = document.getElementById("rfqProgress");
   const progressBar = document.getElementById("rfqProgressBar");
@@ -384,7 +387,7 @@
         ["Work email", data.workEmail],
         ["Company / project", data.company],
         ["Country / region", data.country || "Not provided"],
-        ["Email delivery consent", field("consent") && field("consent").checked ? "Agreed — inquiry may be sent by email" : "Not confirmed"],
+        ["Inquiry delivery consent", field("consent") && field("consent").checked ? "Agreed — inquiry may be emailed and recorded in the class registry" : "Not confirmed"],
       ],
     });
   };
@@ -397,7 +400,7 @@
       `Generated: ${new Date().toLocaleString()}`,
       "",
       "This is a copy of the inquiry sent through https://200412196.github.io/huaxing-pcba-website/rfq.html.",
-      "Delivery: email via FormSubmit to the team.",
+      "Delivery: email via FormSubmit to the team, plus a record in the class unified inquiry system.",
       "Selected files were listed on the visitor's device and were NOT uploaded.",
       "",
       "PROJECT",
@@ -411,7 +414,7 @@
     ];
     if (payload.files.length) payload.files.forEach((file) => lines.push(`- ${file.name} (${file.size})`));
     else lines.push("- No files selected.");
-    lines.push("", `Additional notes: ${payload.notes || "—"}`, "", "CONTACT", `Name: ${payload.fullName}`, `Work email: ${payload.workEmail}`, `Company / project: ${payload.company}`, `Country / region: ${payload.country || "—"}`, "", "CONSENT", "Visitor agreed that their contact details and project brief may be sent by email so the team can respond.", "", "END OF INQUIRY COPY");
+    lines.push("", `Additional notes: ${payload.notes || "—"}`, "", "CONTACT", `Name: ${payload.fullName}`, `Work email: ${payload.workEmail}`, `Company / project: ${payload.company}`, `Country / region: ${payload.country || "—"}`, "", "CONSENT", "Visitor agreed that their contact details and project brief may be sent by email and recorded in the class unified inquiry system so the team can respond.", "", "END OF INQUIRY COPY");
     return lines.join("\n");
   };
 
@@ -474,28 +477,66 @@
       _subject: `Website inquiry — ${payload.fullName}${payload.company ? " · " + payload.company : ""}`,
       _template: "table",
     };
+    const classPayload = {
+      source: INQUIRY_SOURCE,
+      name: payload.fullName,
+      email: payload.workEmail,
+      company: payload.company,
+      message: inquiryMessage,
+      site_url: window.location.origin,
+      page: window.location.pathname,
+      _honey: honey ? honey.value : "",
+    };
 
     sending = true;
     if (submitBtn) submitBtn.disabled = true;
     form.setAttribute("aria-busy", "true");
     setSubmitStatus("Sending your inquiry…");
 
+    let emailResult = null;
+    let classResult = null;
     try {
-      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+      const emailRequest = fetch(FORMSUBMIT_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(emailPayload),
-      });
-      let result = null;
-      try {
-        result = await response.json();
-      } catch {
-        result = null;
+      }).then(async (response) => {
+        let result = null;
+        try { result = await response.json(); } catch { result = null; }
+        return {
+          ok: response.ok && result && String(result.success).toLowerCase() === "true",
+          status: response.status,
+          message: result && result.message ? String(result.message) : "",
+          networkError: false,
+        };
+      }).catch((error) => ({ ok: false, status: 0, message: error.message || "", networkError: true }));
+
+      const classRequest = fetch(CLASS_INQUIRY_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(classPayload),
+      }).then(async (response) => {
+        let result = null;
+        try { result = await response.json(); } catch { result = null; }
+        return {
+          ok: response.ok && result && (result.success === true || String(result.success).toLowerCase() === "true"),
+          status: response.status,
+          message: result && result.message ? String(result.message) : "",
+          networkError: false,
+        };
+      }).catch((error) => ({ ok: false, status: 0, message: error.message || "", networkError: true }));
+
+      [emailResult, classResult] = await Promise.all([emailRequest, classRequest]);
+
+      if (!classResult.ok) {
+        const failure = new Error(classResult.message || `The inquiry registry returned HTTP ${classResult.status}.`);
+        failure.delivery = "registry";
+        throw failure;
       }
-      const accepted = response.ok && result && String(result.success).toLowerCase() === "true";
-      if (!accepted) {
-        const detail = result && result.message ? String(result.message) : "";
-        throw new Error(detail || `The inquiry service returned HTTP ${response.status}.`);
+      if (!emailResult.ok) {
+        const failure = new Error(emailResult.message || `The email service returned HTTP ${emailResult.status}.`);
+        failure.delivery = /activat/i.test(emailResult.message || "") ? "email-activation" : "email";
+        throw failure;
       }
 
       currentReference = reference;
@@ -510,13 +551,17 @@
       main.focus({ preventScroll: true });
       scrollToMain();
     } catch (error) {
-      const activationPending = /activat/i.test(error.message || "");
-      setSubmitStatus(
-        activationPending
-          ? "This form is awaiting its one-time email activation. Please try again once the site owner has activated it."
-          : "We couldn't send your inquiry right now. Please check your connection and try again.",
-        true
-      );
+      let errorMessage = "We couldn't send your inquiry right now. Please check your connection and try again.";
+      if (error.delivery === "email-activation") {
+        errorMessage = "This form is awaiting its one-time email activation. Please try again once the site owner has activated it.";
+      } else if (error.delivery === "registry") {
+        errorMessage = emailResult && emailResult.ok
+          ? "Your email was sent, but the class inquiry registry could not be reached. Please try again or contact us directly."
+          : "We couldn't deliver your inquiry because the inquiry registry could not be reached. Please check your connection and try again.";
+      } else if (error.delivery === "email" && classResult && classResult.ok) {
+        errorMessage = "Your inquiry was recorded, but the email copy could not be sent. Please contact us directly so we can respond.";
+      }
+      setSubmitStatus(errorMessage, true);
     } finally {
       sending = false;
       if (submitBtn) submitBtn.disabled = false;

@@ -49,7 +49,7 @@ The site also works when opened directly from disk, but a local HTTP server is r
 | `quality.html` | Six-checkpoint quality thread and document-control approach |
 | `factory.html` | Factory gallery and production-floor notes |
 | `resources.html` | Two practical guides + downloadable/printable checklists |
-| `rfq.html` | Four-step RFQ with validation, file-name list, review, real email delivery and a downloadable copy |
+| `rfq.html` | Four-step RFQ with validation, file-name list, review, real email + class-registry delivery and a downloadable copy |
 | `privacy.html` | Plain-language description of how the live inquiry form handles data |
 | `about.html` | About EGG TART PCBA: capabilities, location, approach and direct contact |
 
@@ -62,9 +62,9 @@ The site also works when opened directly from disk, but a local HTTP server is r
 - Resource guides: download `.txt` checklists and print/save-to-PDF view.
 - Capabilities, quality, resources and the industries hub include direct-answer blocks; the industries hub adds a four-profile comparison table and expanded process guidance.
 - Page H1s lead with the service or industry keyword while retaining the original brand slogans as secondary lines. Search titles use the English `| EGG TART PCBA` suffix.
-- On **Send inquiry**, `rfq.js` POSTs the contact details and composed project brief to FormSubmit's AJAX endpoint for `3255141963@qq.com`. FormSubmit then emails the site owner's QQ inbox. There is no first-party backend or class-system submission.
+- On **Send inquiry**, `rfq.js` sends two HTTPS POST requests in parallel: (1) FormSubmit's AJAX endpoint for `3255141963@qq.com`, which emails the site owner's QQ inbox; and (2) the class unified inquiry system at `inquiry-proxy.cpu152650311.workers.dev/inquiry` with `source: "李英华"`, visitor name/email/company, composed project brief, `site_url`, `page`, and `_honey`. The page shows success only when both services accept the inquiry.
 - Selected files are read locally for **name and size only** and never uploaded or included in the email. No cookies, analytics or local/session storage are used; a generated copy stays in page memory until reset/close.
-- FormSubmit requires a one-time email activation after the first submission from a new email address. Until the owner clicks the activation link, the form reports that activation is pending instead of a false success.
+- FormSubmit email activation for `3255141963@qq.com` has been completed. If the SMTP relay ever reports activation pending or either service is unreachable, the form reports an error instead of a false success.
 
 ## Design system
 
@@ -85,7 +85,7 @@ website/
   assets/
     css/styles.css     all styling, tokens and responsive rules
     js/site.js         shared interactions
-    js/rfq.js          four-step RFQ state machine and FormSubmit email delivery
+js/rfq.js          four-step RFQ state machine, FormSubmit email and class registry delivery
   img/               responsive WebP width derivatives, SVG marks, social card
   fonts/             local WOFF2 variable fonts + OFL licences
     docs/              downloadable checklists
@@ -97,7 +97,7 @@ The build runs `../_work/responsive_images.py` over each generated page so image
 
 ## Content and data notes
 
-The RFQ sends real email through FormSubmit; it is not a CRM-backed lead system. Company-specific figures that have not been verified — founding date, facility area, line counts, capacity, telephone and certificate numbers — are intentionally not invented on the site. Supply and approve them before adding them to the About page or Organization schema.
+The RFQ sends real email through FormSubmit and records the inquiry in the class unified inquiry system under `李英华`; it is not a CRM-backed lead system. Company-specific figures that have not been verified — founding date, facility area, line counts, capacity, telephone and certificate numbers — are intentionally not invented on the site. Supply and approve them before adding them to the About page or Organization schema.
 
 - No unverified numeric capacity/yield claims, trade-show logos or expired certificates are published on the site.
 - Equipment/product brands visible inside photos belong to their respective owners. Final image rights, captions, claims, company identity and certificates must be verified by the company before publication.

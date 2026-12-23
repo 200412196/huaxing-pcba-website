@@ -96,9 +96,6 @@
     .page-home main > section:nth-of-type(4) {
       --defer-h: 768px;
     }
-    .page-privacy main > section:nth-of-type(2) {
-      --defer-h: 781px;
-    }
     .page-capabilities main > section:nth-of-type(4) {
       --defer-h: 782px;
     }
@@ -108,11 +105,14 @@
     .page-quality main > section:nth-of-type(2) {
       --defer-h: 881px;
     }
-    .page-rfq main > section:nth-of-type(2) {
-      --defer-h: 883px;
-    }
     .page-capabilities main > section:nth-of-type(2) {
       --defer-h: 893px;
+    }
+    .page-rfq main > section:nth-of-type(2) {
+      --defer-h: 906px;
+    }
+    .page-privacy main > section:nth-of-type(2) {
+      --defer-h: 922px;
     }
     .page-home main > section:nth-of-type(2) {
       --defer-h: 1028px;
@@ -190,9 +190,6 @@
     .page-industries main > section:nth-of-type(5) {
       --defer-h: 872px;
     }
-    .page-privacy main > section:nth-of-type(2) {
-      --defer-h: 910px;
-    }
     .page-industries main > section:nth-of-type(3) {
       --defer-h: 913px;
     }
@@ -201,6 +198,9 @@
     }
     .page-home main > section:nth-of-type(3) {
       --defer-h: 994px;
+    }
+    .page-privacy main > section:nth-of-type(2) {
+      --defer-h: 1023px;
     }
     .page-capabilities main > section:nth-of-type(4) {
       --defer-h: 1053px;
@@ -227,7 +227,7 @@
       --defer-h: 1433px;
     }
     .page-rfq main > section:nth-of-type(2) {
-      --defer-h: 1451px;
+      --defer-h: 1474px;
     }
     .page-home main > section:nth-of-type(4) {
       --defer-h: 1654px;
@@ -332,9 +332,6 @@
     .page-industries main > section:nth-of-type(5) {
       --defer-h: 1323px;
     }
-    .page-privacy main > section:nth-of-type(2) {
-      --defer-h: 1497px;
-    }
     .page-capabilities main > section:nth-of-type(6) {
       --defer-h: 1595px;
     }
@@ -346,6 +343,9 @@
     }
     .page-home main > section:nth-of-type(4) {
       --defer-h: 1704px;
+    }
+    .page-privacy main > section:nth-of-type(2) {
+      --defer-h: 1779px;
     }
     .page-industries main > section:nth-of-type(2) {
       --defer-h: 1857px;
@@ -360,7 +360,7 @@
       --defer-h: 1978px;
     }
     .page-rfq main > section:nth-of-type(2) {
-      --defer-h: 2025px;
+      --defer-h: 2048px;
     }
     .page-quality main > section:nth-of-type(2) {
       --defer-h: 2193px;

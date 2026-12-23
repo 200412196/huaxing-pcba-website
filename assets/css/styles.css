@@ -212,6 +212,13 @@ ol {
   color: transparent;
 }
 
+code {
+  color: var(--copper-bright, #f0b77f);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
 .copper-text {
   color: var(--copper);
 }
