@@ -794,6 +794,42 @@ ol {
   letter-spacing: -0.068em;
 }
 
+.hero h1.hero-title--keyword {
+  font-size: clamp(3.35rem, 5.45vw, 5.3rem);
+  line-height: 0.88;
+}
+
+.hero-title-main,
+.hero-title-accent,
+.hero-title-sub {
+  display: block;
+}
+
+.hero-title-sub {
+  margin-top: clamp(0.95rem, 1.7vw, 1.3rem);
+  color: var(--text-soft);
+  font-family: var(--font-body);
+  font-size: clamp(0.98rem, 1.32vw, 1.15rem);
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: -0.012em;
+}
+
+.hero-slogan,
+.page-hero-slogan {
+  color: var(--acid);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.hero-slogan {
+  margin-top: 1rem;
+}
+
 .hero-lead {
   max-width: 38em;
   margin-top: clamp(1.35rem, 2.2vw, 1.85rem);
@@ -2680,11 +2716,15 @@ ol {
   margin-top: 0.95rem;
   color: var(--fog);
   font-family: var(--font-display);
-  font-size: clamp(2.85rem, 4.7vw, 4.7rem);
+  font-size: clamp(2.55rem, 4.25vw, 4.25rem);
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.062em;
   text-wrap: balance;
+}
+
+.page-hero-slogan {
+  margin-top: 1rem;
 }
 
 .page-hero--smart .page-hero-copy {
@@ -3734,6 +3774,132 @@ ol {
   font-size: 0.925rem;
   font-weight: 500;
   line-height: 1.75;
+}
+
+.answer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.55vw, 20px);
+}
+
+.answer-grid .question-card:nth-child(even) {
+  border-left-color: var(--acid);
+  background: linear-gradient(135deg, rgba(var(--acid-rgb), 0.065), rgba(12, 32, 27, 0.68) 42%);
+}
+
+.answer-grid .question-card:nth-child(even) .q-label {
+  color: var(--acid);
+}
+
+.compare-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(10, 30, 24, 0.74);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.14);
+}
+
+.compare-table {
+  width: 100%;
+  min-width: 790px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.compare-table thead th {
+  background: rgba(var(--acid-rgb), 0.06);
+  color: var(--acid);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.compare-table tbody th {
+  width: 18%;
+  color: var(--fog);
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+.compare-table tbody th a {
+  color: inherit;
+  text-decoration-color: rgba(var(--acid-rgb), 0.45);
+  text-underline-offset: 0.22em;
+}
+
+.compare-table tbody td {
+  color: var(--text-soft);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.compare-table tbody tr:last-child th,
+.compare-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.compare-note {
+  max-width: 78ch;
+  margin-top: 1.15rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.split-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(26px, 6vw, 86px);
+}
+
+.split-copy h2 {
+  margin-top: 0.8rem;
+  color: var(--fog);
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 4.1vw, 3.9rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.058em;
+  text-wrap: balance;
+}
+
+.split-copy-body p {
+  color: var(--text-soft);
+  font-size: clamp(1rem, 1.12vw, 1.07rem);
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+.split-copy-body p + p {
+  margin-top: 1.05rem;
+}
+
+.split-copy-body strong {
+  color: var(--fog);
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .answer-grid,
+  .split-copy {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .related-grid {

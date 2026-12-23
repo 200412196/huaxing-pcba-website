@@ -2,7 +2,7 @@
 
 > English-first PCB fabrication and assembly website for industrial control, IoT, telecom, consumer electronics and audio.
 
-Important: specifications, certifications and imagery remain concept content requiring verification. The inquiry form is live: on submit it emails the contact details and project brief to the team through FormSubmit. Selected files are not uploaded.
+Contact: 3255141963@qq.com · Shenzhen, Guangdong, China. The inquiry form is live: on submit it emails the contact details and project brief to the team through FormSubmit. Selected files are not uploaded.
 
 ## Pages
 
@@ -17,6 +17,7 @@ Important: specifications, certifications and imagery remain concept content req
 - [Resources](https://200412196.github.io/huaxing-pcba-website/resources.html): RFQ readiness guide, six DFM questions and downloadable printable checklists.
 - [Start an RFQ](https://200412196.github.io/huaxing-pcba-website/rfq.html): A four-step inquiry form that emails PCB or PCBA project requirements to the team; selected files stay on the visitor's device.
 - [Privacy notice](https://200412196.github.io/huaxing-pcba-website/privacy.html): How the inquiry form delivers contact details and project briefs by email, while selected files remain on the visitor's device.
+- [About](https://200412196.github.io/huaxing-pcba-website/about.html): How EGG TART PCBA approaches fabrication, assembly, inspection and turnkey support from Shenzhen.
 
 ## Resources
 
