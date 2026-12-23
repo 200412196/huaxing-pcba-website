@@ -49,17 +49,19 @@ The site also works when opened directly from disk, but a local HTTP server is r
 | `quality.html` | Six-checkpoint quality thread and document-control approach |
 | `factory.html` | Factory gallery and production-floor notes |
 | `resources.html` | Two practical guides + downloadable/printable checklists |
-| `rfq.html` | Four-step, local-only RFQ prototype with validation, file list, review and summary download |
-| `privacy.html` | Honest description of how the prototype handles data |
+| `rfq.html` | Four-step RFQ with validation, file-name list, review, real email delivery and a downloadable copy |
+| `privacy.html` | Plain-language description of how the live inquiry form handles data |
 
 ## Interactions
 
 - Sticky blurred header, active navigation state, mobile menu with Escape-to-close and animated icon.
 - Scroll reveals, pointer-following card spotlight and subtle hero parallax; all disabled or minimised for `prefers-reduced-motion`.
 - Accessible process tabs with click + Arrow / Home / End keyboard support.
-- RFQ flow: industry preselect via `?industry=industrial-control|iot-telecom|consumer-audio`, inline validation, local file picker and drag-and-drop, review screen with Edit shortcuts, local summary generation, `.txt` download and reset.
+- RFQ flow: industry preselect via `?industry=industrial-control|iot-telecom|consumer-audio`, inline validation, local file-name picker and drag-and-drop, review screen with Edit shortcuts, real email submission, `.txt` copy download and reset.
 - Resource guides: download `.txt` checklists and print/save-to-PDF view.
-- No backend, no `fetch`, no cookies, no analytics, no local/session storage. Files and contact details stay in memory in the browser tab.
+- On **Send inquiry**, `rfq.js` POSTs the contact details and composed project brief to FormSubmit's AJAX endpoint for `3255141963@qq.com`. FormSubmit then emails the site owner's QQ inbox. There is no first-party backend or class-system submission.
+- Selected files are read locally for **name and size only** and never uploaded or included in the email. No cookies, analytics or local/session storage are used; a generated copy stays in page memory until reset/close.
+- FormSubmit requires a one-time email activation after the first submission from a new email address. Until the owner clicks the activation link, the form reports that activation is pending instead of a false success.
 
 ## Design system
 
@@ -80,7 +82,7 @@ website/
   assets/
     css/styles.css     all styling, tokens and responsive rules
     js/site.js         shared interactions
-    js/rfq.js          local-only RFQ state machine
+    js/rfq.js          four-step RFQ state machine and FormSubmit email delivery
   img/               responsive WebP width derivatives, SVG marks, social card
   fonts/             local WOFF2 variable fonts + OFL licences
     docs/              downloadable checklists
@@ -92,11 +94,11 @@ The build runs `../_work/responsive_images.py` over each generated page so image
 
 ## Prototype status — read before launch
 
-This is a design and interaction prototype, not a live lead-capture system.
+The site design, specifications, certifications and imagery remain prototype content. The RFQ now sends real email through FormSubmit; it is not a CRM-backed production lead system.
 
-- The header, footer, RFQ screens and privacy page clearly state prototype status.
+- The concept banner/footer note applies to the unverified specification, certification and imagery content. RFQ screens and the privacy page describe the live email hand-off.
 - No unverified numeric capacity/yield claims, trade-show logos or expired certificates are published on the site.
 - Equipment/product brands visible inside photos belong to their respective owners. Final image rights, captions, claims, company identity and certificates must be verified by the company before publication.
-- Replace the local-only RFQ handler and this privacy notice with an approved secure backend/CRM flow and production privacy policy before collecting real data.
+- For production, consider a first-party CRM/backend, approved retention policy and legal review of the privacy notice. Files still require a separate secure upload channel.
 
 See the workspace deliverables for the full content audit and handoff notes.

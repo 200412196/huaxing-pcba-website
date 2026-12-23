@@ -2,7 +2,7 @@
 
 > English-first PCB fabrication and assembly website for industrial control, IoT, telecom, consumer electronics and audio.
 
-Important: this is currently a design and interaction prototype. The RFQ form runs locally in the browser and does not transmit or upload data.
+Important: specifications, certifications and imagery remain concept content requiring verification. The inquiry form is live: on submit it emails the contact details and project brief to the team through FormSubmit. Selected files are not uploaded.
 
 ## Pages
 
@@ -15,8 +15,8 @@ Important: this is currently a design and interaction prototype. The RFQ form ru
 - [Quality](https://200412196.github.io/huaxing-pcba-website/quality.html): Six quality checkpoints from incoming checks through inspection and final release.
 - [Factory](https://200412196.github.io/huaxing-pcba-website/factory.html): Selected production-floor views: SMT line, paste printing, inspection station and hands-on finishing.
 - [Resources](https://200412196.github.io/huaxing-pcba-website/resources.html): RFQ readiness guide, six DFM questions and downloadable printable checklists.
-- [Start an RFQ](https://200412196.github.io/huaxing-pcba-website/rfq.html): A four-step local-only prototype for outlining a PCB or PCBA project.
-- [Privacy notice](https://200412196.github.io/huaxing-pcba-website/privacy.html): How the prototype handles form data locally in the browser.
+- [Start an RFQ](https://200412196.github.io/huaxing-pcba-website/rfq.html): A four-step inquiry form that emails PCB or PCBA project requirements to the team; selected files stay on the visitor's device.
+- [Privacy notice](https://200412196.github.io/huaxing-pcba-website/privacy.html): How the inquiry form delivers contact details and project briefs by email, while selected files remain on the visitor's device.
 
 ## Resources
 

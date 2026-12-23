@@ -5092,6 +5092,34 @@ fieldset[aria-invalid="true"] .choice {
   letter-spacing: 0.01em;
 }
 
+.rfq-honey {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rfq-submit-status {
+  margin-top: 0.9rem;
+  color: var(--acid);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
+
+.rfq-submit-status:empty {
+  display: none;
+}
+
+.rfq-submit-status.is-error {
+  color: #ff9c83;
+}
+
 .review-grid {
   display: grid;
   gap: 12px;

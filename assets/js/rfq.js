@@ -1,11 +1,15 @@
-/* 蛋挞！ — local-only, four-step RFQ prototype.
-   No fetch(), no storage, no analytics. Files and contact details stay in memory. */
+/* 蛋挞！ — four-step RFQ.
+   On submit, the project brief and contact details are emailed through
+   FormSubmit. Selected files are read locally for name/size only and are
+   never uploaded. No cookies, storage or analytics. */
 (() => {
   "use strict";
 
   const form = document.getElementById("rfqForm");
   if (!form) return;
 
+  const INQUIRY_EMAIL = "3255141963@qq.com";
+  const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/" + encodeURIComponent(INQUIRY_EMAIL);
   const main = document.querySelector(".rfq-main");
   const progress = document.getElementById("rfqProgress");
   const progressBar = document.getElementById("rfqProgressBar");
@@ -20,13 +24,17 @@
   const successRef = document.getElementById("rfqRef");
   const downloadBtn = document.getElementById("downloadSummary");
   const restartBtn = document.getElementById("restartRfq");
+  const submitBtn = document.getElementById("rfqSubmit");
+  const statusEl = document.getElementById("inq-status");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const totalSteps = 4;
+  const SUCCESS_MESSAGE = "Thank you — your inquiry has been received.";
 
   let current = 1;
   let files = [];
   let pendingSummary = "";
   let currentReference = "";
+  let sending = false;
 
   const field = (id) => document.getElementById(id);
   const services = () => Array.from(form.querySelectorAll('input[name="services"]:checked'));
@@ -35,6 +43,12 @@
     if (!main) return;
     const top = main.getBoundingClientRect().top + window.scrollY - 102;
     window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
+  };
+
+  const setSubmitStatus = (message, isError = false) => {
+    if (!statusEl) return;
+    statusEl.textContent = message;
+    statusEl.classList.toggle("is-error", isError);
   };
 
   const setError = (element, message, errorId) => {
@@ -101,7 +115,7 @@
       { el: field("fullName"), err: "err-fullName", msg: "Add your name so we know who prepared the request.", test: (el) => el.value.trim().length >= 2 },
       { el: field("workEmail"), err: "err-workEmail", msg: "Enter a valid email address, e.g. name@company.com.", test: (el) => emailPattern.test(el.value.trim()) },
       { el: field("company"), err: "err-company", msg: "Add your company or project name.", test: (el) => el.value.trim().length >= 2 },
-      { el: field("consent"), err: "err-consent", msg: "Please confirm that you understand how this prototype works.", test: (el) => el.checked },
+      { el: field("consent"), err: "err-consent", msg: "Please agree that your details and project brief may be sent by email so we can respond.", test: (el) => el.checked },
     ];
     checks.forEach(({ el, err, msg, test }) => {
       if (!test(el)) {
@@ -186,7 +200,7 @@
     window.setTimeout(() => first.focus({ preventScroll: true }), reduceMotion ? 0 : 180);
   });
 
-  /* File handling: local only */
+  /* File handling: read names and sizes locally. File contents are never sent. */
   const formatBytes = (bytes) => {
     if (bytes < 1024) return `${bytes} B`;
     if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -226,7 +240,7 @@
       fileList.appendChild(item);
     });
     if (fileCount) {
-      fileCount.textContent = files.length ? `${files.length} file${files.length === 1 ? "" : "s"} ready` : "No files added yet";
+      fileCount.textContent = files.length ? `${files.length} file${files.length === 1 ? "" : "s"} listed — not uploaded` : "No files added yet";
     }
   };
 
@@ -359,7 +373,7 @@
       step: 2,
       wide: true,
       filesBlock: true,
-      emptyText: "No files attached yet. You can still continue — files can be discussed later.",
+      emptyText: "No files selected. You can still send the inquiry — our team can request files later.",
       notes: data.notes,
     });
     addReviewBlock({
@@ -370,20 +384,21 @@
         ["Work email", data.workEmail],
         ["Company / project", data.company],
         ["Country / region", data.country || "Not provided"],
-        ["Prototype consent", field("consent") && field("consent").checked ? "Understood — local only" : "Not confirmed"],
+        ["Email delivery consent", field("consent") && field("consent").checked ? "Agreed — inquiry may be sent by email" : "Not confirmed"],
       ],
     });
   };
 
   const buildSummary = (payload, reference) => {
     const lines = [
-      "蛋挞！ — PROTOTYPE RFQ SUMMARY",
+      "蛋挞！ — WEBSITE INQUIRY COPY",
       "====================================",
       `Reference: ${reference}`,
       `Generated: ${new Date().toLocaleString()}`,
       "",
-      "IMPORTANT: This summary was generated entirely in the browser.",
-      "Nothing was transmitted, uploaded or stored on a server.",
+      "This is a copy of the inquiry sent through https://200412196.github.io/huaxing-pcba-website/rfq.html.",
+      "Delivery: email via FormSubmit to the team.",
+      "Selected files were listed on the visitor's device and were NOT uploaded.",
       "",
       "PROJECT",
       `Industry: ${payload.industry}`,
@@ -392,33 +407,121 @@
       `Timeline: ${payload.timeline}`,
       `Services needed: ${payload.services.join(", ")}`,
       "",
-      "FILES (listed locally, not uploaded)",
+      "FILES (names and sizes only — not uploaded)",
     ];
     if (payload.files.length) payload.files.forEach((file) => lines.push(`- ${file.name} (${file.size})`));
-    else lines.push("- No files attached.");
-    lines.push("", `Additional notes: ${payload.notes || "—"}`, "", "CONTACT", `Name: ${payload.fullName}`, `Work email: ${payload.workEmail}`, `Company / project: ${payload.company}`, `Country / region: ${payload.country || "—"}`, "", "CONSENT", "Visitor confirmed this is a concept prototype and that data stays in the browser.", "", "END OF PROTOTYPE SUMMARY");
+    else lines.push("- No files selected.");
+    lines.push("", `Additional notes: ${payload.notes || "—"}`, "", "CONTACT", `Name: ${payload.fullName}`, `Work email: ${payload.workEmail}`, `Company / project: ${payload.company}`, `Country / region: ${payload.country || "—"}`, "", "CONSENT", "Visitor agreed that their contact details and project brief may be sent by email so the team can respond.", "", "END OF INQUIRY COPY");
     return lines.join("\n");
   };
 
-  form.addEventListener("submit", (event) => {
+  const buildInquiryMessage = (payload, reference) => {
+    const lines = [
+      "NEW WEBSITE INQUIRY",
+      `Reference: ${reference}`,
+      "",
+      "PROJECT",
+      `Industry: ${payload.industry}`,
+      `Project stage: ${payload.stage}`,
+      `Estimated quantity: ${payload.quantity}`,
+      `Timeline: ${payload.timeline}`,
+      `Services needed: ${payload.services.join(", ")}`,
+      "",
+      "FILES (names and sizes only — files were not uploaded)",
+    ];
+    if (payload.files.length) payload.files.forEach((file) => lines.push(`- ${file.name} (${file.size})`));
+    else lines.push("- No files selected.");
+    lines.push(
+      "",
+      `Additional notes: ${payload.notes || "—"}`,
+      "",
+      "CONTACT",
+      `Name: ${payload.fullName}`,
+      `Work email: ${payload.workEmail}`,
+      `Company / project: ${payload.company}`,
+      `Country / region: ${payload.country || "Not provided"}`,
+      "",
+      `Submitted from: ${window.location.hostname}${window.location.pathname}`
+    );
+    return lines.join("\n");
+  };
+
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (current !== totalSteps) {
       if (validateStep(current)) goToStep(current + 1);
       return;
     }
+    if (sending) return;
+
+    /* Quietly ignore automated submissions that fill the hidden honeypot. */
+    const honey = field("_honey");
+    if (honey && honey.value.trim()) return;
+
     const payload = getPayload();
     const suffix = Math.random().toString(36).slice(2, 6).toUpperCase();
     const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, "");
-    currentReference = `DT-PROTO-${stamp}-${suffix}`;
-    pendingSummary = buildSummary(payload, currentReference);
+    const reference = `DT-INQ-${stamp}-${suffix}`;
+    const inquiryMessage = buildInquiryMessage(payload, reference);
+    const emailPayload = {
+      name: payload.fullName,
+      email: payload.workEmail,
+      company: payload.company,
+      country: payload.country || "Not provided",
+      reference,
+      message: inquiryMessage,
+      _replyto: payload.workEmail,
+      _subject: `Website inquiry — ${payload.fullName}${payload.company ? " · " + payload.company : ""}`,
+      _template: "table",
+    };
 
-    form.hidden = true;
-    if (progress) progress.hidden = true;
-    successRef.textContent = currentReference;
-    successPanel.hidden = false;
-    if (main) main.setAttribute("tabindex", "-1");
-    main.focus({ preventScroll: true });
-    scrollToMain();
+    sending = true;
+    if (submitBtn) submitBtn.disabled = true;
+    form.setAttribute("aria-busy", "true");
+    setSubmitStatus("Sending your inquiry…");
+
+    try {
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(emailPayload),
+      });
+      let result = null;
+      try {
+        result = await response.json();
+      } catch {
+        result = null;
+      }
+      const accepted = response.ok && result && String(result.success).toLowerCase() === "true";
+      if (!accepted) {
+        const detail = result && result.message ? String(result.message) : "";
+        throw new Error(detail || `The inquiry service returned HTTP ${response.status}.`);
+      }
+
+      currentReference = reference;
+      pendingSummary = buildSummary(payload, currentReference);
+      if (statusEl) statusEl.classList.remove("is-error");
+      setSubmitStatus(SUCCESS_MESSAGE);
+      form.hidden = true;
+      if (progress) progress.hidden = true;
+      successRef.textContent = currentReference;
+      successPanel.hidden = false;
+      if (main) main.setAttribute("tabindex", "-1");
+      main.focus({ preventScroll: true });
+      scrollToMain();
+    } catch (error) {
+      const activationPending = /activat/i.test(error.message || "");
+      setSubmitStatus(
+        activationPending
+          ? "This form is awaiting its one-time email activation. Please try again once the site owner has activated it."
+          : "We couldn't send your inquiry right now. Please check your connection and try again.",
+        true
+      );
+    } finally {
+      sending = false;
+      if (submitBtn) submitBtn.disabled = false;
+      form.removeAttribute("aria-busy");
+    }
   });
 
   if (downloadBtn) {
@@ -428,7 +531,7 @@
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `DANTA_RFQ_${currentReference || "PROTOTYPE"}.txt`;
+      link.download = `DANTA_inquiry_${currentReference || "copy"}.txt`;
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -442,6 +545,7 @@
       files = [];
       pendingSummary = "";
       currentReference = "";
+      setSubmitStatus("");
       renderFiles();
       successPanel.hidden = true;
       form.hidden = false;
